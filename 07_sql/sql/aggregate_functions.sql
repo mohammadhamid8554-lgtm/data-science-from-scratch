@@ -1,0 +1,5 @@
+-- SQL aggregate functions calculate a single value from a set of values.
+-- They are often used with GROUP BY to return a result for each group.
+-- MIN() and MAX() return the smallest and largest values.
+-- COUNT() counts rows; SUM() and AVG() calculate a total and average.
+-- Aggregate functions ignore NULL values, except COUNT(*).
