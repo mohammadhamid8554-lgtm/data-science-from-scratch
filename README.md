@@ -11,7 +11,7 @@ A structured learning portfolio documenting my journey through Python, NumPy, Pa
 ## Learning Path
 
 | Phase | Area | Topics |
-|---|---|---|
+| :--- | :--- | :--- |
 | 00 | Independent Practice | Python and exploratory exercises |
 | 01 | Python Foundations | Syntax, variables, data types, control flow, functions, modules, files, CSV, and JSON |
 | 02 | Python for Data Work | Jupyter, environments, package management, dates, reusable analysis, CSV and JSON workflows |
@@ -38,33 +38,21 @@ data_science_portfolio/
 
 ## Python
 
-<details open>
-<summary><strong>01_python_basics</strong></summary>
+### 01_python_basics
 
 Core Python concepts including variables, built-in data types, strings, lists, tuples, dictionaries, sets, indexing, slicing, loops, functions, exceptions, modules, file handling, CSV, and JSON.
 
-</details>
-
-<details>
-<summary><strong>01_python_projects</strong></summary>
+### 01_python_projects
 
 Applied beginner projects such as a budget analyzer, expense journal, inventory manager, invoice generator, grade calculator, sales validation system, and text report generator.
 
-</details>
-
-<details>
-<summary><strong>02_python_for_data_work</strong></summary>
+### 02_python_for_data_work
 
 Practical tools and workflows for Jupyter Notebook, VS Code, virtual environments, package management, reusable analysis functions, CSV/JSON processing, dates and times, and reporting.
 
-</details>
-
-<details>
-<summary><strong>03_data_projects</strong></summary>
+### 03_data_projects
 
 End-to-end data exercises, including sales data quality checking.
-
-</details>
 
 ## NumPy
 
@@ -146,13 +134,13 @@ python -m venv .venv
 
 ### 3. Activate the environment
 
-**Windows PowerShell**
+#### Windows PowerShell
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-**Windows Command Prompt**
+#### Windows Command Prompt
 
 ```bat
 .venv\Scripts\activate.bat
