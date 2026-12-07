@@ -1,77 +1,198 @@
 # Data Science From Scratch
 
-This repository contains Python, NumPy, Pandas, and SQL notebooks and practice files organized by learning phase.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-003B57?logo=sqlite&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
 
-## Contents
+A structured learning portfolio documenting my journey through Python, NumPy, Pandas, SQL, and practical data projects. It combines notebook-based lessons, reusable examples, hands-on exercises, reference notes, and applied analysis.
 
-- [Python Basics](#python-basics)
-- [NumPy](#numpy)
-- [Pandas](#pandas)
-- [SQL](#sql)
-- [Data and Supporting Files](#data-and-supporting-files)
-- [Setup and Usage](#setup-and-usage)
+## Learning Path
+
+| Phase | Area | Topics |
+|---|---|---|
+| 00 | Independent Practice | Python and exploratory exercises |
+| 01 | Python Foundations | Syntax, variables, data types, control flow, functions, modules, files, CSV, and JSON |
+| 02 | Python for Data Work | Jupyter, environments, package management, dates, reusable analysis, CSV and JSON workflows |
+| 03 | Data Projects | End-to-end exercises and data quality analysis |
+| 04 | NumPy | Arrays, indexing, slicing, broadcasting, vectorization, aggregation, and missing values |
+| 05 | Pandas | Series, DataFrames, cleaning, filtering, grouping, merging, reshaping, and data analysis |
+| 07 | SQL | Database fundamentals, querying, joins, aggregation, window functions, data cleaning, and validation |
 
 ## Repository Structure
 
-<a id="python-basics"></a>
+```text
+data_science_portfolio/
+├── 00_independent_practice/
+├── 01_python_basics/
+├── 01_python_projects/
+├── 02_python_for_data_work/
+├── 03_data_projects/
+├── 04_numpy/
+├── 05_pandas/
+├── 07_sql/
+├── requirements.txt
+└── README.md
+```
+
+## Python
+
 <details open>
-<summary><strong>Python Basics</strong></summary>
+<summary><strong>01_python_basics</strong></summary>
 
-- [`phase_0.1_python_basics/`](./phase_0.1_python_basics/) — variables, data types, strings, lists, tuples, dictionaries, sets, indexing, control flow, loops, functions, built-in functions, modules, exceptions, file handling, CSV, and JSON
-- [`phase_0.1_projects/`](./phase_0.1_projects/) — budget analysis, expense journaling, inventory, invoices, reports, grades, sales validation, and file/folder inspection
-- [`phase_0.2_python_for_data_work/`](./phase_0.2_python_for_data_work/) — Jupyter and VS Code, virtual environments, package management, file handling, CSV and JSON, dates and times, reusable analysis functions, revision, and reports
-- [`phase_0.2_projects/`](./phase_0.2_projects/) — sales data quality checking
-- [`independent_practice_phase_0/`](./independent_practice_phase_0/) — independent Pandas practice
+Core Python concepts including variables, built-in data types, strings, lists, tuples, dictionaries, sets, indexing, slicing, loops, functions, exceptions, modules, file handling, CSV, and JSON.
 
 </details>
 
-<a id="numpy"></a>
 <details>
-<summary><strong>NumPy</strong></summary>
+<summary><strong>01_python_projects</strong></summary>
 
-[`phase_1.1_numpy/`](./phase_1.1_numpy/) contains notebooks covering NumPy arrays, attributes, indexing, slicing, operations, vectorization, axes, broadcasting, Boolean filtering, missing values, random numbers, reshaping, and practical analysis.
+Applied beginner projects such as a budget analyzer, expense journal, inventory manager, invoice generator, grade calculator, sales validation system, and text report generator.
 
 </details>
 
-<a id="pandas"></a>
 <details>
-<summary><strong>Pandas</strong></summary>
+<summary><strong>02_python_for_data_work</strong></summary>
 
-[`phase_1.2_pandas/`](./phase_1.2_pandas/) contains notebooks covering Pandas Series and DataFrames, data types, transformation, filtering, sorting, missing and duplicate values, string operations, reshaping, combining datasets, date/time operations, file exports, data cleaning, and analysis.
+Practical tools and workflows for Jupyter Notebook, VS Code, virtual environments, package management, reusable analysis functions, CSV/JSON processing, dates and times, and reporting.
 
 </details>
 
-<a id="sql"></a>
 <details>
-<summary><strong>SQL</strong></summary>
+<summary><strong>03_data_projects</strong></summary>
 
-[`1.3-sql/`](./1.3-sql/) contains SQL notebooks, database fundamentals, tables and rows, warmups, reference notes, and the SQLite database.
+End-to-end data exercises, including sales data quality checking.
 
 </details>
+
+## NumPy
+
+The [`04_numpy/`](./04_numpy/) notebooks cover:
+
+- Arrays, dimensions, shape, size, and attributes
+- Array creation and random number generation
+- Indexing, slicing, filtering, and Boolean masks
+- Broadcasting and vectorized operations
+- Axes and aggregation functions
+- Reshaping and transposing
+- Missing and special values
+- Practical NumPy data analysis
+
+## Pandas
+
+The [`05_pandas/`](./05_pandas/) workspace covers:
+
+- Series and DataFrame fundamentals
+- Data types and data inspection
+- Selecting, filtering, and sorting records
+- Handling missing and duplicate values
+- String, date, and time operations
+- GroupBy analysis and aggregations
+- Combining and reshaping datasets
+- Data cleaning and analysis workflows
+- Reading and exporting CSV, Excel, JSON, and SQL data
+
+See the [`Pandas data README`](./05_pandas/data/README.md) for dataset documentation and data-quality considerations.
+
+## SQL
+
+The [`07_sql/`](./07_sql/) workspace contains a complete SQL learning area with:
+
+- Database and table fundamentals
+- `SELECT`, filtering, sorting, and limiting
+- SQL operators and `NULL` handling
+- `INSERT`, `UPDATE`, and `DELETE`
+- Aggregate functions
+- Joins, subqueries, CTEs, and set operations
+- Window functions and ranking
+- Date handling, data cleaning, and transactions
+- Indexes, query performance, views, and temporary tables
+- Data-quality validation and data science workflows
+
+### SQL Reference
+
+- [SQL workspace overview](./07_sql/README.md)
+- [SQL for Data Science](./07_sql/notes/data_science_sql.md)
+- [SQL cheat sheets](./07_sql/notes/cheat_sheets.md)
+- [SQL glossary](./07_sql/notes/glossary.md)
+- [Mistake log](./07_sql/notes/mistake_log.md)
+- [Reusable SQL queries](./07_sql/sql/)
+- [SQLite database](./07_sql/data/spine.db)
 
 ## Data and Supporting Files
 
-- [`phase_1.2_pandas/data/`](./phase_1.2_pandas/data/) contains CSV, Excel, JSON, SQL, text, and report files used by the Pandas notebooks.
-- [`phase_1.2_pandas/data/raw/`](./phase_1.2_pandas/data/raw/) contains the raw Spine retail dataset copy.
-- [`phase_1.2_pandas/data/processed/`](./phase_1.2_pandas/data/processed/) contains processed data, including `cleaned_orders.csv`.
-- [`phase_1.2_pandas/data/README.md`](./phase_1.2_pandas/data/README.md) documents the Spine dataset structure and data-quality considerations.
-- [`1.3-sql/data/spine.db`](./1.3-sql/data/spine.db) is the SQLite database used by the SQL workspace.
-- [`1.3-sql/notebooks/`](./1.3-sql/notebooks/), [`1.3-sql/warmups/`](./1.3-sql/warmups/), and [`1.3-sql/notes/`](./1.3-sql/notes/) contain SQL lessons and practice material.
-- [`requirements.txt`](./requirements.txt) lists the Python packages currently used in the workspace.
+- [`05_pandas/data/`](./05_pandas/data/) contains CSV, Excel, JSON, SQL, text, and report files used in Pandas analysis.
+- [`05_pandas/data/raw/`](./05_pandas/data/raw/) contains raw source datasets.
+- [`05_pandas/data/processed/`](./05_pandas/data/processed/) contains cleaned and processed datasets.
+- [`07_sql/data/`](./07_sql/data/) contains the SQL practice database and source CSV files.
+- [`requirements.txt`](./requirements.txt) lists the installed Python packages used by the workspace.
 - [`.venv/`](./.venv/) contains the local Python virtual environment.
 
-## Setup and Usage
+## Getting Started
 
-The repository includes a local virtual environment, and Jupyter notebooks can also be run in a separately created environment.
+### 1. Clone the repository
 
-Install the listed packages:
+```bash
+git clone https://github.com/mohammadhamid8554-lgtm/data-science-from-scratch.git
+cd data-science-from-scratch
+```
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+### 2. Create a virtual environment
 
-Start Jupyter from the repository directory:
+```bash
+python -m venv .venv
+```
 
-   ```bash
-   jupyter notebook
-   ```
+### 3. Activate the environment
+
+**Windows PowerShell**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**Windows Command Prompt**
+
+```bat
+.venv\Scripts\activate.bat
+```
+
+### 4. Install dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 5. Launch Jupyter
+
+```bash
+jupyter notebook
+```
+
+Open notebooks in VS Code or Jupyter Notebook and run cells sequentially.
+
+## Tools
+
+- **Python** for programming and data analysis
+- **Jupyter Notebook** for interactive lessons
+- **NumPy** for numerical computation
+- **Pandas** for tabular data manipulation
+- **SQLite** for SQL practice
+- **Matplotlib and Seaborn** for visualization
+- **VS Code** for development
+
+## Progress
+
+The repository currently covers Python fundamentals, Python data workflows, NumPy, Pandas, and SQL. New notebooks, projects, exercises, and improvements are added as the learning portfolio grows.
+
+## Purpose
+
+This portfolio is designed to:
+
+- Build data science skills from fundamentals
+- Practice concepts through focused exercises
+- Maintain reusable reference material
+- Develop complete, reproducible analysis workflows
+- Document progress with clear and practical examples
