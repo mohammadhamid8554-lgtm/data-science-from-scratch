@@ -1,60 +1,31 @@
--- SQL aggregate functions calculate a single value from a set of values.
--- They are often used with GROUP BY to return a result for each group.
--- MIN() and MAX() return the smallest and largest values.
--- COUNT() counts rows; SUM() and AVG() calculate a total and average.
--- Aggregate functions ignore NULL values, except COUNT(*).
-
--- The SQL MIN() Function
--- The MIN() function returns the smallest value of the selected column.
--- The MIN() function works with numeric, string, and date data types.
--- MIN() Example:
-
-SELECT
-    MIN(price) 
-FROM
-    products;
+-- Aggregate functions return one value from multiple rows.
+-- NULL values are ignored except by COUNT(*).
 
 
--- Set Column Name (Alias)
--- When using MIN(), the returned column will not have a name.
--- Use the AS keyword to give the column a descriptive name:
+-- ===================== MIN() =====================
+-- Returns the smallest value.
 
 SELECT
     MIN(price) AS SmallestPrice
-FROM 
+FROM
     products;
 
--- Use MIN() with Date Column
--- The following SQL returns the earliest BirthDate in the BirthDate column, in the Employees table:
-
-
-SELECT 
-    MIN(BirthDate) AS EarlistBirthdate
+-- Find the earliest birth date.
+SELECT
+    MIN(BirthDate) AS EarliestBirthDate
 FROM
     employees;
 
-
--- Use MIN() with GROUP BY
--- Here we use the MIN() function and the GROUP BY clause, to return the smallest price for each category in the Products table:
-
+-- Return the smallest price in each category.
 SELECT
-    MIN(price) AS SmallestPrice, CategoryID
+    CategoryID,
+    MIN(price) AS SmallestPrice
 FROM
     products
 GROUP BY
-    `CategoryID`;
+    CategoryID;
 
-
--- Challenge: MIN()
--- Test your understanding of SQL MIN() by completing a small coding challenge.
-
--- Instructions
--- Use MIN() to find the smallest Price and name the result LowestPrice
--- Read it from the Products table
--- Only include rows where CategoryID is 2
--- The result should show 1 row and 1 column.
-
-
+-- Challenge: Find the lowest price in category 2.
 SELECT
     MIN(price) AS LowestPrice
 FROM
@@ -63,57 +34,30 @@ WHERE
     CategoryID = 2;
 
 
--- The SQL MAX() Function
--- The MAX() function returns the largest value of the selected column.
--- The MAX() function works with numeric, string, and date data types.
--- Example:
-
-SELECT
-    MAX(price)
-FROM
-    products;
-
--- MAX() Syntax
--- SELECT MAX(column_name)
--- FROM table_name
--- WHERE condition;
-
--- Set Column Name (Alias)
--- When you use MAX(), the returned column will not have a name.
--- Use the AS keyword, to give the column a descriptive name:
+-- ===================== MAX() =====================
+-- Returns the largest value.
 
 SELECT
     MAX(price) AS HighestPrice
 FROM
     products;
 
--- Use MAX() with Date Column
--- The following SQL returns the latest BirthDate in the BirthDate column, in the Employees table:
-
+-- Find the latest birth date.
 SELECT
     MAX(BirthDate) AS LatestBirthDate
 FROM
     employees;
 
--- Use MAX() with GROUP BY
--- Here we use the MAX() function and the GROUP BY clause, to return the highest price for each category in the Products table:
-
+-- Return the highest price in each category.
 SELECT
-    MAX(price) AS HighestPrice, CategoryID
+    CategoryID,
+    MAX(price) AS HighestPrice
 FROM
-     products
+    products
 GROUP BY
     CategoryID;
 
--- Challenge: MAX()
--- Test your understanding of SQL MAX() by completing a small coding challenge.
---
--- Instructions
--- Use MAX() to find the largest Price and name the result HighestPrice
--- Read it from the Products table
--- Only include rows where CategoryID is 2
--- The result should show 1 row and 1 column.
-
+-- Challenge: Find the highest price in category 2.
 SELECT
     MAX(price) AS HighestPrice
 FROM
@@ -122,101 +66,45 @@ WHERE
     CategoryID = 2;
 
 
--- The COUNT() function counts rows that match a specified criterion.
--- COUNT() syntax:
--- SELECT COUNT([DISTINCT] column_name | *)
--- FROM table_name
--- WHERE condition;
--- COUNT(*) counts all rows, including rows with NULL values.
--- COUNT(column_name) counts only non-NULL values in the specified column.
--- COUNT(DISTINCT column_name) counts only unique, non-NULL values in the column.
+-- ===================== COUNT() =====================
+-- Counts rows or non-NULL values.
 
-
--- Using COUNT(*)
--- The following SQL uses COUNT(*), and counts the total number of rows in the "Products" table (will include NULL values):
-
-SELECT
-    COUNT(*)
-FROM
-    products;
-
--- Using COUNT(column_name)
--- The COUNT(column_name) counts all non-null values in the specified column.
--- The following SQL counts all non-null values of the "ProductName" column:
-
-
-SELECT
-    COUNT(ProductName)
-FROM
-    products;
-
-
--- Unfortunately the Products table does not have any NULL values, but we can fix that. Run the SQL statement below, and re-run the example above to see the result.4
-
-UPDATE 
-    products
-SET 
-    `ProductName`  = NULL
-WHERE 
-    `ProductName` = 'Chang';
-
-
-
--- Using COUNT(DISTINCT column_name)
--- You can ignore duplicates by using the DISTINCT keyword.
--- The COUNT(DISTINCT column_name) counts only the unique, non-null values in the column.
--- If DISTINCT is specified, rows with the same value for the specified column will be counted as one.
--- The following SQL counts the unique, non-null values of the "Price" column:
-
-
-SELECT
-    COUNT(DISTINCT Price) AS UniquePriceCount
-FROM
-    products;
-
--- Add a WHERE Clause
--- You can add a WHERE clause to specify conditions:
-
-SELECT
-    COUNT(ProductID)
-FROM
-    products
-WHERE
-    Price > 20;
-
--- Use an Alias
--- When using COUNT(), the returned column will not have a name. Use the AS keyword to give the column a descriptive name.
-
-
+-- COUNT(*) includes every row.
 SELECT
     COUNT(*) AS NumberOfRecords
 FROM
     products;
 
-
--- Use COUNT() with GROUP BY
--- Here we use the COUNT() function and the GROUP BY clause, to return the number of records for EACH category in the "Products" table:
-
-
+-- COUNT(column) includes only non-NULL values.
 SELECT
-    COUNT(*) AS NumberOfRecords, CategoryID
+    COUNT(ProductName) AS ProductNameCount
+FROM
+    products;
+
+-- Count only unique, non-NULL prices.
+SELECT
+    COUNT(DISTINCT Price) AS UniquePriceCount
+FROM
+    products;
+
+-- Count products with a price above 20.
+SELECT
+    COUNT(ProductID) AS ProductsAbove20
+FROM
+    products
+WHERE
+    Price > 20;
+
+-- Count records in each category.
+SELECT
+    CategoryID,
+    COUNT(*) AS NumberOfRecords
 FROM
     products
 GROUP BY
-    `CategoryID`;
+    CategoryID;
 
-
-
--- Challenge: COUNT()
--- Test your understanding of SQL COUNT() by completing a small coding challenge.
-
--- Instructions
--- Use COUNT() to count the rows and name the result TotalCustomers
--- Read it from the Customers table
--- Only include rows where Country is 'Germany'
--- The result should show 1 row and 1 column.
-
-
+-- Challenge: Count German customers.
 SELECT
     COUNT(*) AS TotalCustomers
 FROM
@@ -225,81 +113,93 @@ WHERE
     Country = 'Germany';
 
 
--- The SQL SUM() Function
--- The SUM() function is used to calculate the total sum of values within a numeric column.
--- The SUM() function ignores NULL values in the column.
--- The following SQL returns the sum of the Quantity field in the "OrderDetails" table:
-SELECT 
-    SUM(Quantity)
+-- ===================== SUM() =====================
+-- Calculates the total of a numeric column.
+
+-- Return the total ordered quantity.
+SELECT
+    SUM(Quantity) AS TotalQuantity
 FROM
     OrderDetails;
 
--- SUM() Syntax
--- SELECT SUM(column_name)
--- FROM table_name
--- WHERE condition;
-
--- Add a WHERE Clause
--- You can add a WHERE clause to specify conditions.
--- The following SQL returns the sum of the Quantity field for the product with ProductID = 11, in the "OrderDetails" table:
-
+-- Return the quantity for product 11.
 SELECT
-    SUM(Quantity)
+    SUM(Quantity) AS Product11Quantity
 FROM
     OrderDetails
 WHERE
-    `ProductID` = 11;
+    ProductID = 11;
 
--- Use an Alias
--- Give the summarized column a name by using the AS keyword.
-
-
+-- Return the total quantity for each order.
 SELECT
-    SUM(Quantity) AS Total 
-FROM 
-    OrderDetails;
-
--- Use SUM() with GROUP BY
--- Here we use the SUM() function and the GROUP BY clause, to return the Quantity for EACH OrderID in the "OrderDetails" table:
-
-SELECT
-    OrderID, SUM(Quantity) AS TotalQuantity
+    OrderID,
+    SUM(Quantity) AS TotalQuantity
 FROM
     OrderDetails
-GROUP BY 
-    `OrderID`;
+GROUP BY
+    OrderID;
 
-
--- SUM() With an Expression
--- The parameter inside the SUM() function can also be an expression.
--- If we assume that each product in the "OrderDetails" table costs 10 dollars, we can find the total earnings in dollars by multiply each quantity with 10:
-
+-- Calculate a total using an expression.
 SELECT
-    SUM(`Quantity` * 10)
+    SUM(Quantity * 10) AS EstimatedTotal
 FROM
     OrderDetails;
 
-
--- We can also join the "OrderDetails" table with the "Products" table to find the actual price, instead of assuming it is 10 dollars:
-
+-- Calculate the total value using product prices.
 SELECT
-    SUM(Price * Quantity) AS TotalQuantity
+    SUM(Price * Quantity) AS TotalValue
 FROM
     OrderDetails
 LEFT JOIN
     products ON OrderDetails.ProductID = products.ProductID;
 
--- Challenge: SUM()
--- Test your understanding of SQL SUM() by completing a small coding challenge.
--- Instructions
--- Use SUM() to add up the Quantity values and name the result TotalQuantity
--- Read it from the OrderDetails table
--- Only include rows where ProductID is 11
--- The result should show 1 row and 1 column.
-
+-- Challenge: Sum the quantity for product 11.
 SELECT
-    SUM(Quantity)
+    SUM(Quantity) AS TotalQuantity
 FROM
     OrderDetails
 WHERE
     ProductID = 11;
+
+
+-- ===================== AVG() =====================
+-- Calculates the average of a numeric column.
+
+-- Return the average price rounded to three decimal places.
+SELECT
+    ROUND(AVG(Price), 3) AS AveragePrice
+FROM
+    products;
+
+-- Return the average price for category 1.
+SELECT
+    AVG(Price) AS AveragePrice
+FROM
+    products
+WHERE
+    CategoryID = 1;
+
+-- List products priced above the overall average.
+SELECT
+    *
+FROM
+    products
+WHERE
+    Price > (SELECT AVG(Price) FROM products);
+
+-- Return the average price in each category.
+SELECT
+    CategoryID,
+    AVG(Price) AS AveragePrice
+FROM
+    products
+GROUP BY
+    CategoryID;
+
+-- Challenge: Find the average price in category 2.
+SELECT
+    AVG(Price) AS AveragePrice
+FROM
+    products
+WHERE
+    CategoryID = 2;
