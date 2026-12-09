@@ -6,9 +6,10 @@
 -- DELETE FROM table_name
 -- WHERE condition;
 
-use shopdb;
 
-show TABLES;
+
+
+FROM
 -- Delete a specific customer
 DELETE FROM customers
 WHERE CustomerName = 'Alfreds Futterkiste';
