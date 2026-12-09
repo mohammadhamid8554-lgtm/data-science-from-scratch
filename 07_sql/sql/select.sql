@@ -17,3 +17,13 @@ SELECT
     CustomerName,
     City
 FROM Customers;
+
+
+USE shopdb;
+
+SELECT
+    order_id, order_status
+FROM
+    olist_orders_dataset 
+LIMIT 10;
+
