@@ -174,3 +174,65 @@ SQL clauses execute conceptually in this order:
 6. ORDER BY   - Sort the final result.
 7. LIMIT      - Restrict the number of returned rows.
 */
+
+
+
+-- -----------------------------------------------------------------------------
+-- 6. Summarizing payment values
+-- -----------------------------------------------------------------------------
+
+-- Calculate the total value of all recorded payments.
+SELECT
+    ROUND(SUM(payment_value), 2) AS total_payment
+FROM olist_order_payments_dataset;
+
+-- Compare the total number of rows with the number of non-null payment values.
+SELECT
+    COUNT(*) AS total_rows,
+    COUNT(payment_value) AS non_null_values
+FROM olist_order_payments_dataset;
+
+-- Calculate the average payment value, rounded to two decimal places.
+SELECT
+    ROUND(AVG(payment_value), 2) AS average_payment_value
+FROM olist_order_payments_dataset;
+
+-- Summarize the total, average, and number of payment records in one result.
+SELECT
+    ROUND(SUM(payment_value), 2) AS total_payment_value,
+    ROUND(AVG(payment_value), 2) AS average_payment_value,
+    COUNT(payment_value) AS total_payment_records
+FROM olist_order_payments_dataset;
+
+-- -----------------------------------------------------------------------------
+-- 7. Finding payment value boundaries
+-- -----------------------------------------------------------------------------
+
+-- Find the smallest recorded payment value.
+SELECT
+    MIN(payment_value) AS minimum_payment
+FROM olist_order_payments_dataset;
+
+-- Count records whose payment value is exactly zero.
+SELECT
+    COUNT(*) AS zero_payment_records
+FROM olist_order_payments_dataset
+WHERE payment_value = 0;
+
+-- Show row count, non-null payment count, and minimum payment together.
+SELECT
+    COUNT(*) AS total_rows,
+    COUNT(payment_value) AS non_null_values,
+    MIN(payment_value) AS minimum_payment
+FROM olist_order_payments_dataset;
+
+-- Find the largest recorded payment value.
+SELECT
+    MAX(payment_value) AS maximum_payment
+FROM olist_order_payments_dataset;
+
+-- Count records that have the identified maximum payment value.
+SELECT
+    COUNT(*) AS maximum_payment_records
+FROM olist_order_payments_dataset
+WHERE payment_value = 7274.88;
