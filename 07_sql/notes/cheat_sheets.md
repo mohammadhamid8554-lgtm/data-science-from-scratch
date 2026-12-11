@@ -13,8 +13,8 @@
 ```sql
 SELECT VERSION();        -- MySQL version (mine: 8.0.40)
 SHOW DATABASES;          -- list databases
-CREATE DATABASE spine;   -- make one
-USE spine;               -- work inside it
+CREATE DATABASE IF NOT EXISTS shopdb;  -- create it if needed
+USE shopdb;              -- work inside it
 SHOW TABLES;             -- list its tables
 DESCRIBE customers;      -- schema: one row per column (≈ df.info())
 ```

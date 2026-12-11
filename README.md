@@ -1,5 +1,29 @@
 # Data Science From Scratch
 
+I'm a second-year data science student building real-world problem-solving skills from December 2026 to August 2028.
+
+Each phase is a business case, not a tutorial chapter. Every case ends with working code and a one-page decision memo: the recommendation, the evidence, the assumptions and the risks.
+
+## Roadmap
+
+1. SQL: finding where a business is leaking money (Olist e-commerce data)
+2. Data quality and collection
+3. Analysis, visualisation and dashboards
+4. Statistics and A/B testing
+5. Machine learning
+6. Model evaluation
+7. LLM and retrieval apps
+8. Forecasting, text, clustering and recommendations
+9. Deployment and monitoring
+10. A real person's problem
+
+## Progress
+
+See `progress_card.md` for my latest status.
+
+## Tools
+
+MySQL, Python, Pandas, NumPy, Jupyter, scikit-learn, Git
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)

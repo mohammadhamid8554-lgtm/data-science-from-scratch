@@ -64,7 +64,7 @@ SELECT
 FROM
     customers
 WHERE
-    `City` = 'Spain'
+    `Country` = 'Spain'
     AND `CustomerName` LIKE 'G%'
     OR `CustomerName` LIKE 'R%';
 
@@ -196,6 +196,7 @@ FROM
 WHERE
     `CustomerName` NOT LIKE 'A%';
 
+-- Select products with prices outside the inclusive 0-10 range.
 SELECT
     *
 FROM
@@ -225,8 +226,6 @@ FROM
     customers
 WHERE
     `Country` IS NOT NULL;
-
-CREATE DATABASE IF NOT EXISTS shopdb;
 
 -- NOT Syntax
 -- SELECT column1, column2, ...

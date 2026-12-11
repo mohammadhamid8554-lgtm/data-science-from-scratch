@@ -7,9 +7,6 @@
 -- WHERE condition;
 
 
-
-
-FROM
 -- Delete a specific customer
 DELETE FROM customers
 WHERE CustomerName = 'Alfreds Futterkiste';

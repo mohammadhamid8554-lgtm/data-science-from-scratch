@@ -12,7 +12,7 @@ A database is an organized collection of data managed by a database system.
 
 A relational database stores data in tables. Tables are connected by keys.
 
-Common database systems include SQLite, PostgreSQL, MySQL, SQL Server, and Oracle.
+Common database systems include MySQL, PostgreSQL, SQL Server, and Oracle.
 
 ### Table, row, and column
 
@@ -171,7 +171,7 @@ SELECT TOP 100 *
 FROM sales;
 ```
 
-PostgreSQL and SQLite support `LIMIT`; SQL Server uses `TOP`.
+MySQL and PostgreSQL use `LIMIT`; SQL Server uses `TOP`.
 
 ## 4. NULL Handling
 
@@ -308,7 +308,7 @@ SELECT
 FROM sales;
 ```
 
-SQLite supports `FILTER` in some contexts, but `CASE` is more portable.
+`CASE` is broadly supported, including in MySQL.
 
 ## 8. GROUP BY and HAVING
 
@@ -347,7 +347,7 @@ Joins combine rows from tables based on related columns.
 | `INNER JOIN` | Rows matching in both tables |
 | `LEFT JOIN` | Every left row, with matching right rows if available |
 | `RIGHT JOIN` | Every right row, with matching left rows if available |
-| `FULL OUTER JOIN` | Matching rows plus unmatched rows from both tables |
+| `FULL OUTER JOIN` | Matching rows plus unmatched rows from both tables (not supported directly by MySQL) |
 | `CROSS JOIN` | Every combination of rows |
 
 ### INNER JOIN
@@ -570,10 +570,6 @@ WHERE rn = 1;
 Date syntax differs across systems.
 
 ```sql
--- SQLite
-DATE(order_date)
-STRFTIME('%Y-%m', order_date)
-
 -- PostgreSQL
 DATE_TRUNC('month', order_date)
 order_date + INTERVAL '1 day'
@@ -738,7 +734,7 @@ Important considerations:
 - Use composite indexes for common filter combinations
 - Column order matters in a composite index
 - Avoid functions on indexed columns in `WHERE`
-- Use `EXPLAIN` or `EXPLAIN QUERY PLAN` to inspect execution
+- Use `EXPLAIN` to inspect execution in MySQL
 - Read only required columns and rows
 - Filter before joining or aggregating when logically valid
 
@@ -819,7 +815,7 @@ The database has native pivot and unpivot features in some systems, but syntax v
 Sampling helps test queries on large tables.
 
 ```sql
--- SQLite and PostgreSQL
+-- MySQL and PostgreSQL
 SELECT *
 FROM sales
 LIMIT 1000;
@@ -859,7 +855,7 @@ Views improve reuse and abstraction but do not always improve performance.
 Temporary tables store intermediate results for a session or connection.
 
 ```sql
-CREATE TEMP TABLE high_value_sales AS
+CREATE TEMPORARY TABLE high_value_sales AS
 SELECT *
 FROM sales
 WHERE revenue >= 1000;
@@ -892,7 +888,7 @@ WITH monthly_customer_sales AS (
     SELECT
         c.customer_id,
         c.city,
-        STRFTIME('%Y-%m', s.order_date) AS month,
+        DATE_FORMAT(s.order_date, '%Y-%m') AS month,
         COUNT(*) AS order_count,
         SUM(s.revenue) AS monthly_revenue
     FROM sales AS s
@@ -900,7 +896,7 @@ WITH monthly_customer_sales AS (
         ON c.customer_id = s.customer_id
     WHERE s.status = 'Completed'
       AND s.order_date >= '2025-01-01'
-    GROUP BY c.customer_id, c.city, STRFTIME('%Y-%m', s.order_date)
+    GROUP BY c.customer_id, c.city, DATE_FORMAT(s.order_date, '%Y-%m')
 )
 SELECT *
 FROM monthly_customer_sales

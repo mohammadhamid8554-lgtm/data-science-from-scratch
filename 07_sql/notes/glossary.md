@@ -1,6 +1,6 @@
 # SQL Glossary
 
-- **Database**: one organised store of data many people can safely use. *spine*
+- **Database**: one organised store of data many people can safely use. *shopdb*
 - **Relational database**: data in tables linked by shared columns. *orders ↔ customers*
 - **Table**: rows and columns, like a DataFrame stored on disk.
 - **Key**: the column that links tables. *customer_id*
