@@ -219,5 +219,8 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 
+# SQL practice data
+/07_sql/data/
+
 # Streamlit
 .streamlit/secrets.toml
