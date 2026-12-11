@@ -3,10 +3,10 @@
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-003B57?logo=sqlite&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
 
-A structured learning portfolio documenting my journey through Python, NumPy, Pandas, SQL, and practical data projects. It combines notebook-based lessons, reusable examples, hands-on exercises, reference notes, and applied analysis.
+A hands-on data science learning portfolio covering Python, NumPy, Pandas, and SQL. It brings together focused notebooks, practical projects, reusable examples, and reference notes.
 
 ## Learning Path
 
@@ -14,10 +14,11 @@ A structured learning portfolio documenting my journey through Python, NumPy, Pa
 | :--- | :--- | :--- |
 | 00 | Independent Practice | Python and exploratory exercises |
 | 01 | Python Foundations | Syntax, variables, data types, control flow, functions, modules, files, CSV, and JSON |
-| 02 | Python for Data Work | Jupyter, environments, package management, dates, reusable analysis, CSV and JSON workflows |
-| 03 | Data Projects | End-to-end exercises and data quality analysis |
-| 04 | NumPy | Arrays, indexing, slicing, broadcasting, vectorization, aggregation, and missing values |
-| 05 | Pandas | Series, DataFrames, cleaning, filtering, grouping, merging, reshaping, and data analysis |
+| 02 | Python Projects | Small applications applying core Python concepts |
+| 03 | Python for Data Work | Jupyter, environments, package management, dates, reusable analysis, CSV and JSON workflows |
+| 04 | Data Projects | End-to-end exercises and data quality analysis |
+| 05 | NumPy | Arrays, indexing, slicing, broadcasting, vectorization, aggregation, and missing values |
+| 06 | Pandas | Series, DataFrames, cleaning, filtering, grouping, merging, reshaping, and data analysis |
 | 07 | SQL | Database fundamentals, querying, joins, aggregation, window functions, data cleaning, and validation |
 
 ## Repository Structure
@@ -26,11 +27,11 @@ A structured learning portfolio documenting my journey through Python, NumPy, Pa
 data_science_portfolio/
 ├── 00_independent_practice/
 ├── 01_python_basics/
-├── 01_python_projects/
-├── 02_python_for_data_work/
-├── 03_data_projects/
-├── 04_numpy/
-├── 05_pandas/
+├── 02_python_projects/
+├── 03_python_for_data_work/
+├── 04_data_projects/
+├── 05_numpy/
+├── 06_pandas/
 ├── 07_sql/
 ├── requirements.txt
 └── README.md
@@ -42,21 +43,21 @@ data_science_portfolio/
 
 Core Python concepts including variables, built-in data types, strings, lists, tuples, dictionaries, sets, indexing, slicing, loops, functions, exceptions, modules, file handling, CSV, and JSON.
 
-### 01_python_projects
+### 02_python_projects
 
 Applied beginner projects such as a budget analyzer, expense journal, inventory manager, invoice generator, grade calculator, sales validation system, and text report generator.
 
-### 02_python_for_data_work
+### 03_python_for_data_work
 
 Practical tools and workflows for Jupyter Notebook, VS Code, virtual environments, package management, reusable analysis functions, CSV/JSON processing, dates and times, and reporting.
 
-### 03_data_projects
+### 04_data_projects
 
 End-to-end data exercises, including sales data quality checking.
 
 ## NumPy
 
-The [`04_numpy/`](./04_numpy/) notebooks cover:
+The [`05_numpy/`](./05_numpy/) notebooks cover:
 
 - Arrays, dimensions, shape, size, and attributes
 - Array creation and random number generation
@@ -69,7 +70,7 @@ The [`04_numpy/`](./04_numpy/) notebooks cover:
 
 ## Pandas
 
-The [`05_pandas/`](./05_pandas/) workspace covers:
+The [`06_pandas/`](./06_pandas/) workspace covers:
 
 - Series and DataFrame fundamentals
 - Data types and data inspection
@@ -81,7 +82,7 @@ The [`05_pandas/`](./05_pandas/) workspace covers:
 - Data cleaning and analysis workflows
 - Reading and exporting CSV, Excel, JSON, and SQL data
 
-See the [`Pandas data README`](./05_pandas/data/README.md) for dataset documentation and data-quality considerations.
+See the [`Pandas data README`](./06_pandas/data/README.md) for dataset documentation and data-quality considerations.
 
 ## SQL
 
@@ -106,16 +107,14 @@ The [`07_sql/`](./07_sql/) workspace contains a complete SQL learning area with:
 - [SQL glossary](./07_sql/notes/glossary.md)
 - [Mistake log](./07_sql/notes/mistake_log.md)
 - [Reusable SQL queries](./07_sql/sql/)
-- [SQLite database](./07_sql/data/spine.db)
+- **Practice database:** MySQL `shopdb`, accessed through MySQL Workbench. The database is not stored in this repository.
 
 ## Data and Supporting Files
 
-- [`05_pandas/data/`](./05_pandas/data/) contains CSV, Excel, JSON, SQL, text, and report files used in Pandas analysis.
-- [`05_pandas/data/raw/`](./05_pandas/data/raw/) contains raw source datasets.
-- [`05_pandas/data/processed/`](./05_pandas/data/processed/) contains cleaned and processed datasets.
-- [`07_sql/data/`](./07_sql/data/) contains the SQL practice database and source CSV files.
-- [`requirements.txt`](./requirements.txt) lists the installed Python packages used by the workspace.
-- [`.venv/`](./.venv/) contains the local Python virtual environment.
+- [`06_pandas/data/`](./06_pandas/data/) contains CSV, Excel, JSON, SQL, text, and report files used in Pandas analysis.
+- [`06_pandas/data/raw/`](./06_pandas/data/raw/) contains raw source datasets.
+- [`06_pandas/data/processed/`](./06_pandas/data/processed/) contains cleaned and processed datasets.
+- [`requirements.txt`](./requirements.txt) lists the direct Python dependencies for the notebooks and Jupyter environment.
 
 ## Getting Started
 
@@ -167,7 +166,7 @@ Open notebooks in VS Code or Jupyter Notebook and run cells sequentially.
 - **Jupyter Notebook** for interactive lessons
 - **NumPy** for numerical computation
 - **Pandas** for tabular data manipulation
-- **SQLite** for SQL practice
+- **MySQL Workbench** for SQL practice with the MySQL `shopdb` database
 - **Matplotlib and Seaborn** for visualization
 - **VS Code** for development
 
