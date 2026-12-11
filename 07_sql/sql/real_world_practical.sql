@@ -1,12 +1,16 @@
 /*
-Title: Practical SQL Queries on the Olist Orders Dataset
+Title: Practical SQL Queries with the Olist Dataset
 Database: shopdb
-Table: olist_orders_dataset
 
-This script demonstrates basic filtering, sorting, counting, grouping,
-and percentage calculations using SQL.
+Purpose:
+This script demonstrates SQL fundamentals, including filtering, sorting,
+aggregation, grouping, HAVING clauses, payment summaries, and missing-value checks.
+
+Learning notes:
+Comments above each query explain what the query does and which SQL concept it demonstrates.
 */
 
+-- Switch to the shopdb database so the following table names do not need a database prefix.
 USE shopdb;
 
 
@@ -14,17 +18,22 @@ USE shopdb;
 -- 1. Selecting columns
 -- -----------------------------------------------------------------------------
 
--- Retrieve only order IDs from the orders table.
-SELECT
-    order_id
+-- SELECT chooses which columns to return; this query retrieves only the order_id column.
+-- FROM identifies olist_orders_dataset as the source table.
+SELECT order_id
 FROM olist_orders_dataset;
+
+-- The * wildcard requests every column; LIMIT 1 restricts the result to one sample row.
+SELECT *
+FROM olist_orders_dataset
+LIMIT 1;
 
 
 -- -----------------------------------------------------------------------------
 -- 2. Filtering records
 -- -----------------------------------------------------------------------------
 
--- Retrieve 10 delivered orders.
+-- WHERE filters rows; this query keeps only delivered orders and LIMIT returns 10 examples.
 SELECT
     order_id,
     order_status
@@ -32,7 +41,7 @@ FROM olist_orders_dataset
 WHERE order_status = 'delivered'
 LIMIT 10;
 
--- Retrieve 10 canceled orders.
+-- This uses WHERE to find canceled orders instead of delivered orders.
 SELECT
     order_id,
     order_status
@@ -40,7 +49,7 @@ FROM olist_orders_dataset
 WHERE order_status = 'canceled'
 LIMIT 10;
 
--- Combine conditions with AND to find canceled orders for a specific customer.
+-- AND combines two conditions, so both the status and customer_id must match.
 SELECT
     order_id,
     order_status,
@@ -50,19 +59,7 @@ WHERE order_status = 'canceled'
   AND customer_id = '3f8c8a3b0f6f0e0e8f7c7b8c5d4e3f2a'
 LIMIT 10;
 
--- Retrieve all rows for a specific customer ID.
-SELECT
-    customer_id
-FROM olist_orders_dataset
-WHERE customer_id = '3f8c8a3b0f6f0e0e8f7c7b8c5d4e3f2a';
-
--- Retrieve one customer ID as a sample value.
-SELECT
-    customer_id
-FROM olist_orders_dataset
-LIMIT 1;
-
--- Retrieve the orders belonging to a specific customer.
+-- This query filters all orders belonging to one customer by matching customer_id exactly.
 SELECT
     order_id,
     order_status
@@ -74,7 +71,7 @@ WHERE customer_id = '9ef432eb6251297304e76186b10a928d';
 -- 3. Sorting records
 -- -----------------------------------------------------------------------------
 
--- List the 10 newest orders by purchase timestamp.
+-- ORDER BY sorts rows; DESC places the newest purchase timestamps first.
 SELECT
     order_id,
     order_purchase_timestamp
@@ -82,7 +79,7 @@ FROM olist_orders_dataset
 ORDER BY order_purchase_timestamp DESC
 LIMIT 10;
 
--- List the 10 oldest orders by purchase timestamp.
+-- ASC sorts timestamps from earliest to latest, showing the 10 oldest purchase records.
 SELECT
     order_id,
     order_purchase_timestamp
@@ -90,7 +87,7 @@ FROM olist_orders_dataset
 ORDER BY order_purchase_timestamp ASC
 LIMIT 10;
 
--- Find the five most recently purchased delivered orders.
+-- WHERE filters for delivered orders first, then ORDER BY and LIMIT select the five newest ones.
 SELECT
     order_id,
     order_purchase_timestamp
@@ -104,19 +101,18 @@ LIMIT 5;
 -- 4. Counting and grouping records
 -- -----------------------------------------------------------------------------
 
--- Count the total number of records in the table.
-SELECT
-    COUNT(*) AS total_records
+-- COUNT(*) counts every row in the table, including each order record.
+SELECT COUNT(*) AS total_orders
 FROM olist_orders_dataset;
 
--- Count how many orders belong to each order status.
+-- GROUP BY creates one row for each order status, and COUNT(*) counts rows in each group.
 SELECT
     order_status,
     COUNT(*) AS order_count
 FROM olist_orders_dataset
 GROUP BY order_status;
 
--- Sort grouped results so that the most common statuses appear first.
+-- The grouped counts can be sorted with an alias or the calculated value using DESC.
 SELECT
     order_status,
     COUNT(*) AS order_count
@@ -124,7 +120,8 @@ FROM olist_orders_dataset
 GROUP BY order_status
 ORDER BY order_count DESC;
 
--- Calculate each status's share of all orders, rounded to two decimal places.
+-- COUNT(*) in a scalar subquery returns the overall row count for each status percentage.
+-- ROUND limits the calculated percentage to two decimal places.
 SELECT
     order_status,
     COUNT(*) AS order_count,
@@ -144,95 +141,217 @@ FROM olist_orders_dataset
 GROUP BY order_status
 ORDER BY order_count DESC;
 
-
--- -----------------------------------------------------------------------------
--- 5. Inspecting table structure and query execution order
--- -----------------------------------------------------------------------------
-
--- Return one complete record to inspect the available columns and sample values.
-SELECT
-    *
-FROM olist_orders_dataset
-LIMIT 1;
-
--- Equivalent practical example: find five recently delivered orders.
+-- HAVING filters grouped results after GROUP BY; it keeps statuses with more than 1,000 orders.
 SELECT
     order_status,
-    order_purchase_timestamp
+    COUNT(order_id) AS order_count
 FROM olist_orders_dataset
-WHERE order_status = 'delivered'
-ORDER BY order_purchase_timestamp DESC
-LIMIT 5;
+GROUP BY order_status
+HAVING COUNT(order_id) > 1000
+ORDER BY order_count DESC;
 
-/*
-SQL clauses execute conceptually in this order:
-1. FROM       - Select the source table.
-2. WHERE      - Filter rows based on the specified condition.
-3. GROUP BY   - Organize filtered rows into groups, when used.
-4. HAVING     - Filter grouped results, when used.
-5. SELECT     - Choose the returned columns or calculated values.
-6. ORDER BY   - Sort the final result.
-7. LIMIT      - Restrict the number of returned rows.
-*/
 
+-- -----------------------------------------------------------------------------
+-- 5. SQL clause execution order
+-- -----------------------------------------------------------------------------
+
+--
+-- Conceptual execution order:
+-- 1. FROM       - Select the source table.
+-- 2. WHERE      - Filter individual rows.
+-- 3. GROUP BY   - Organize rows into groups.
+-- 4. HAVING     - Filter grouped results.
+-- 5. SELECT     - Choose columns or calculated values.
+-- 6. ORDER BY   - Sort the final result.
+-- 7. LIMIT      - Restrict the number of returned rows.
+--
 
 
 -- -----------------------------------------------------------------------------
 -- 6. Summarizing payment values
 -- -----------------------------------------------------------------------------
 
--- Calculate the total value of all recorded payments.
+-- SUM adds all payment values, while ROUND reduces the result to two decimal places.
 SELECT
-    ROUND(SUM(payment_value), 2) AS total_payment
+    ROUND(SUM(payment_value), 2) AS total_payment_value
 FROM olist_order_payments_dataset;
 
--- Compare the total number of rows with the number of non-null payment values.
+-- COUNT(*) counts all rows, while COUNT(column) counts only non-NULL values in that column.
 SELECT
     COUNT(*) AS total_rows,
     COUNT(payment_value) AS non_null_values
 FROM olist_order_payments_dataset;
 
--- Calculate the average payment value, rounded to two decimal places.
+-- AVG calculates the arithmetic mean of payment_value and ignores NULL values.
 SELECT
     ROUND(AVG(payment_value), 2) AS average_payment_value
 FROM olist_order_payments_dataset;
 
--- Summarize the total, average, and number of payment records in one result.
+-- Aggregate functions can be combined in one SELECT to summarize several payment statistics together.
 SELECT
     ROUND(SUM(payment_value), 2) AS total_payment_value,
     ROUND(AVG(payment_value), 2) AS average_payment_value,
-    COUNT(payment_value) AS total_payment_records
+    COUNT(payment_value) AS payment_record_count
 FROM olist_order_payments_dataset;
 
+
 -- -----------------------------------------------------------------------------
--- 7. Finding payment value boundaries
+-- 7. Finding payment boundaries
 -- -----------------------------------------------------------------------------
 
--- Find the smallest recorded payment value.
+-- MIN returns the lowest non-NULL payment value.
 SELECT
     MIN(payment_value) AS minimum_payment
 FROM olist_order_payments_dataset;
 
--- Count records whose payment value is exactly zero.
-SELECT
-    COUNT(*) AS zero_payment_records
-FROM olist_order_payments_dataset
-WHERE payment_value = 0;
-
--- Show row count, non-null payment count, and minimum payment together.
-SELECT
-    COUNT(*) AS total_rows,
-    COUNT(payment_value) AS non_null_values,
-    MIN(payment_value) AS minimum_payment
-FROM olist_order_payments_dataset;
-
--- Find the largest recorded payment value.
+-- MAX returns the highest non-NULL payment value.
 SELECT
     MAX(payment_value) AS maximum_payment
 FROM olist_order_payments_dataset;
 
--- Count records that have the identified maximum payment value.
-SELECT
-    COUNT(*) AS maximum_payment_records
+-- The WHERE clause restricts the count to payments whose value is exactly zero.
+SELECT COUNT(*) AS zero_payment_records
+FROM olist_order_payments_dataset
+WHERE payment_value = 0;
+
+-- COUNT(*) verifies how many records contain the previously identified maximum payment.
+SELECT COUNT(*) AS maximum_payment_records
 FROM olist_order_payments_dataset
 WHERE payment_value = 7274.88;
+
+-- This query combines row count, non-NULL count, minimum, and maximum in a single result.
+SELECT
+    COUNT(*) AS total_rows,
+    COUNT(payment_value) AS non_null_values,
+    MIN(payment_value) AS minimum_payment,
+    MAX(payment_value) AS maximum_payment
+FROM olist_order_payments_dataset;
+
+
+-- -----------------------------------------------------------------------------
+-- 8. Summarizing credit-card payments
+-- -----------------------------------------------------------------------------
+
+-- LIMIT 1 shows the structure and values of an example payment row.
+SELECT *
+FROM olist_order_payments_dataset
+LIMIT 1;
+
+-- WHERE filters to credit-card rows before the aggregate functions calculate their summaries.
+SELECT
+    COUNT(payment_type) AS credit_card_payment_records,
+    ROUND(SUM(payment_value), 2) AS total_payment_value,
+    ROUND(AVG(payment_value), 2) AS average_payment_value,
+    MIN(payment_value) AS lowest_payment_value,
+    MAX(payment_value) AS highest_payment_value
+FROM olist_order_payments_dataset
+WHERE payment_type = 'credit_card';
+
+
+-- -----------------------------------------------------------------------------
+-- 9. Checking missing delivery dates
+-- -----------------------------------------------------------------------------
+
+-- DATABASE() returns the name of the currently selected database.
+SELECT DATABASE();
+
+-- COUNT(column) ignores NULLs, so subtracting it from COUNT(*) estimates missing delivery dates.
+SELECT
+    COUNT(*) AS total_rows,
+    COUNT(order_delivered_customer_date) AS recorded_dates,
+    COUNT(*) - COUNT(order_delivered_customer_date) AS missing_dates
+FROM olist_orders_dataset;
+
+-- SHOW COLUMNS describes the datatype and constraints of the selected delivery-date column.
+SHOW COLUMNS
+FROM olist_orders_dataset
+LIKE 'order_delivered_customer_date';
+
+-- IS NULL specifically identifies records whose delivery date is stored as SQL NULL.
+SELECT COUNT(*) AS null_delivery_dates
+FROM olist_orders_dataset
+WHERE order_delivered_customer_date IS NULL;
+
+-- Empty strings are different from NULLs, so they must be checked separately with = ''.
+SELECT COUNT(*) AS empty_string_delivery_dates
+FROM olist_orders_dataset
+WHERE order_delivered_customer_date = '';
+
+-- OR combines both missing-date representations, while GROUP BY summarizes them by order status.
+SELECT
+    order_status,
+    COUNT(*) AS total_orders
+FROM olist_orders_dataset
+WHERE order_delivered_customer_date IS NULL
+   OR order_delivered_customer_date = ''
+GROUP BY order_status
+ORDER BY total_orders DESC;
+
+-- Parentheses group the two missing-date conditions while AND requires the status to be delivered.
+SELECT
+    order_id,
+    order_status,
+    order_purchase_timestamp,
+    order_delivered_customer_date
+FROM olist_orders_dataset
+WHERE order_status = 'delivered'
+  AND (
+      order_delivered_customer_date IS NULL
+      OR order_delivered_customer_date = ''
+  );
+
+-- This query inspects earlier delivery stages for delivered orders missing a customer delivery date.
+SELECT
+    order_id,
+    order_approved_at,
+    order_delivered_carrier_date
+FROM olist_orders_dataset
+WHERE order_status = 'delivered'
+  AND (
+      order_delivered_customer_date IS NULL
+      OR order_delivered_customer_date = ''
+  );
+
+-- Comparing estimate and carrier dates may help explain why a customer delivery date is missing.
+SELECT
+    order_id,
+    order_estimated_delivery_date,
+    order_delivered_carrier_date
+FROM olist_orders_dataset
+WHERE order_status = 'delivered'
+  AND (
+      order_delivered_customer_date IS NULL
+      OR order_delivered_customer_date = ''
+  );
+
+
+-- -----------------------------------------------------------------------------
+-- 10. Reviewing selected orders
+-- -----------------------------------------------------------------------------
+
+-- IN checks whether each order_id matches any value in the supplied list.
+SELECT
+    order_id,
+    review_score,
+    review_comment_title,
+    review_creation_date,
+    review_answer_timestamp
+FROM olist_order_reviews_dataset
+WHERE order_id IN (
+    '2d1e2d5bf4dc7227b3bfebb81328c15f',
+    'f5dd62b788049ad9fc0526e3ad11a097',
+    '2ebdfc4f15f23b91474edf87475f108e'
+);
+
+-- CASE identifies each missing-date type, allowing separate counts for NULL and empty-string values.
+SELECT
+    COUNT(*) AS total_missing_count,
+    COUNT(CASE
+        WHEN order_delivered_customer_date IS NULL THEN 1
+    END) AS null_count,
+    COUNT(CASE
+        WHEN order_delivered_customer_date = '' THEN 1
+    END) AS empty_string_count
+FROM olist_orders_dataset
+WHERE order_delivered_customer_date IS NULL
+   OR order_delivered_customer_date = '';
