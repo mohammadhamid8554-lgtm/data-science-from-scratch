@@ -357,13 +357,49 @@ WHERE order_delivered_customer_date IS NULL
    OR order_delivered_customer_date = '';
 
 
--- Concept 1: Keys identify records and connect tables.
--- Primary key (PK): uniquely identifies a row.
--- Foreign key (FK): references a key in another table.
+-- -----------------------------------------------------------------------------
+-- 11. Combining and validating related tables
+-- -----------------------------------------------------------------------------
 
--- Concept 2: Data Grain
--- Data grain means what one row represents in a table.
+-- Keys identify records and define relationships between tables:
+--   * A primary key (PK) uniquely identifies one row in a table.
+--   * A foreign key (FK) references a primary key in another table.
 --
--- Examples:
---   olist_orders_dataset       -> One order
---   olist_order_items_dataset  -> One item within an order
+-- Data grain describes what one row represents:
+--   * olist_orders_dataset      -> One order
+--   * olist_order_items_dataset -> One item within an order
+
+-- LEFT JOIN preserves every order and adds matching item data when available.
+SELECT
+    o.order_id,
+    oi.order_id AS item_order_id
+FROM olist_orders_dataset AS o
+LEFT JOIN olist_order_items_dataset AS oi
+    ON o.order_id = oi.order_id;
+
+-- IS NULL identifies orders that have no matching record in the items table.
+-- This validates whether every order has at least one associated item.
+SELECT
+    o.order_id,
+    oi.order_id AS item_order_id
+FROM olist_orders_dataset AS o
+LEFT JOIN olist_order_items_dataset AS oi
+    ON o.order_id = oi.order_id
+WHERE oi.order_id IS NULL;
+
+-- IS NOT NULL keeps only order-item matches from the joined tables.
+-- Because the items table can contain multiple rows per order, COUNT(*) counts
+-- matched order-item rows rather than distinct orders.
+SELECT COUNT(*) AS matched_order_item_rows
+FROM olist_orders_dataset AS o
+LEFT JOIN olist_order_items_dataset AS oi
+    ON o.order_id = oi.order_id
+WHERE oi.order_id IS NOT NULL;
+
+-- Selecting the order and product identifiers confirms the join relationship.
+SELECT
+    o.order_id,
+    oi.product_id
+FROM olist_orders_dataset AS o
+LEFT JOIN olist_order_items_dataset AS oi
+    ON o.order_id = oi.order_id;
