@@ -355,3 +355,15 @@ SELECT
 FROM olist_orders_dataset
 WHERE order_delivered_customer_date IS NULL
    OR order_delivered_customer_date = '';
+
+
+-- Concept 1: Keys identify records and connect tables.
+-- Primary key (PK): uniquely identifies a row.
+-- Foreign key (FK): references a key in another table.
+
+-- Concept 2: Data Grain
+-- Data grain means what one row represents in a table.
+--
+-- Examples:
+--   olist_orders_dataset       -> One order
+--   olist_order_items_dataset  -> One item within an order
