@@ -403,3 +403,75 @@ SELECT
 FROM olist_orders_dataset AS o
 LEFT JOIN olist_order_items_dataset AS oi
     ON o.order_id = oi.order_id;
+
+
+-- -----------------------------------------------------------------------------
+-- 12. Categorizing order statuses
+-- -----------------------------------------------------------------------------
+
+-- CASE assigns each order status to a business-friendly category in the result set.
+SELECT
+    order_id,
+    order_status,
+    CASE
+        WHEN order_status = 'delivered' THEN 'Completed'
+        WHEN order_status = 'canceled' THEN 'Cancelled'
+        ELSE 'In Progress'
+    END AS order_category
+FROM olist_orders_dataset;
+
+-- The CASE expression is used in GROUP BY to count orders by category.
+-- This produces one summary row for Completed, Cancelled, and In Progress orders.
+SELECT
+    CASE
+        WHEN order_status = 'delivered' THEN 'Completed'
+        WHEN order_status = 'canceled' THEN 'Cancelled'
+        ELSE 'In Progress'
+    END AS order_category,
+    COUNT(*) AS order_count
+FROM olist_orders_dataset
+GROUP BY order_category;
+
+
+-- -----------------------------------------------------------------------------
+-- 13. Working with date and time values
+-- -----------------------------------------------------------------------------
+
+-- LIMIT 1 retrieves one row so the purchase-timestamp format can be inspected.
+SELECT *
+FROM olist_orders_dataset
+LIMIT 1;
+
+-- DATE and TIME extract the calendar date and clock time from a timestamp.
+-- The earliest five purchase timestamps are shown for this example.
+SELECT
+    order_id,
+    DATE(order_purchase_timestamp) AS purchase_date,
+    TIME(order_purchase_timestamp) AS purchase_time
+FROM olist_orders_dataset
+ORDER BY order_purchase_timestamp ASC
+LIMIT 5;
+
+-- Sorting by date in ascending order and time in descending order displays
+-- the earliest dates first, with the latest purchase time on each date first.
+SELECT
+    order_id,
+    order_purchase_timestamp
+FROM olist_orders_dataset
+ORDER BY
+    DATE(order_purchase_timestamp) ASC,
+    TIME(order_purchase_timestamp) DESC
+LIMIT 5;
+
+
+-- Practice Exercise:
+-- Retrieve the five most recent orders. If multiple orders have the same purchase
+-- timestamp, sort them by order ID in ascending order for a consistent result.
+SELECT
+    order_id,
+    order_purchase_timestamp
+FROM olist_orders_dataset
+ORDER BY
+    order_purchase_timestamp DESC,
+    order_id ASC
+LIMIT 5;
