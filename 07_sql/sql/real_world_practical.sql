@@ -475,3 +475,52 @@ ORDER BY
     order_purchase_timestamp DESC,
     order_id ASC
 LIMIT 5;
+
+
+-- Subqueries in SQL
+
+
+-- Return payments whose value is greater than the average payment value.
+-- This scalar subquery calculates the overall payment benchmark first.
+SELECT
+    payment_value
+FROM olist_order_payments_dataset
+WHERE payment_value > (
+    SELECT AVG(payment_value)
+    FROM olist_order_payments_dataset
+);
+
+
+-- Return the payment row(s) associated with the highest payment value.
+-- This scalar subquery retrieves the maximum value in the payments dataset.
+SELECT
+    payment_value
+FROM olist_order_payments_dataset
+WHERE payment_value = (
+    SELECT MAX(payment_value)
+    FROM olist_order_payments_dataset
+);
+
+
+-- Count distinct orders placed by customers located in the SP state.
+-- The subquery provides the list of customer IDs that satisfy the location filter.
+SELECT
+    COUNT(DISTINCT order_id) AS sp_state_order_count
+FROM olist_orders_dataset
+WHERE customer_id IN (
+    SELECT customer_id
+    FROM olist_customers_dataset
+    WHERE customer_state = 'SP'
+);
+
+
+-- Return customers who have at least one order with delivered status.
+-- The subquery creates a list of customer IDs to use for filtering.
+SELECT
+    customer_id
+FROM olist_customers_dataset
+WHERE customer_id IN (
+    SELECT customer_id
+    FROM olist_orders_dataset
+    WHERE order_status = 'delivered'
+);
