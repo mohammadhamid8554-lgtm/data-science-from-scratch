@@ -516,6 +516,8 @@ WHERE customer_id IN (
 
 -- Return customers who have at least one order with delivered status.
 -- The subquery creates a list of customer IDs to use for filtering.
+-- Find customer IDs that appear in at least one delivered order.
+-- The inner query returns a list of matching customer IDs for the IN filter.
 SELECT
     customer_id
 FROM olist_customers_dataset
@@ -523,4 +525,30 @@ WHERE customer_id IN (
     SELECT customer_id
     FROM olist_orders_dataset
     WHERE order_status = 'delivered'
+);
+
+
+-- Find canceled orders and return each matching customer's ID and state.
+-- IN compares each outer customer ID against the list from the subquery.
+SELECT
+    customer_id,
+    customer_state
+FROM olist_customers_dataset
+WHERE customer_id IN (
+    SELECT customer_id
+    FROM olist_orders_dataset
+    WHERE order_status = 'canceled'
+);
+
+
+-- Count how many distinct customers have placed at least one canceled order.
+-- DISTINCT prevents a customer from being counted again when they have several
+-- canceled orders. The subquery supplies only the customer IDs that match.
+SELECT
+    COUNT(DISTINCT customer_id)
+FROM olist_customers_dataset
+WHERE customer_id IN (
+    SELECT customer_id
+    FROM olist_orders_dataset
+    WHERE order_status = 'canceled'
 );
