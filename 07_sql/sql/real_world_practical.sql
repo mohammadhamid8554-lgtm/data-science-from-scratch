@@ -552,3 +552,149 @@ WHERE customer_id IN (
     FROM olist_orders_dataset
     WHERE order_status = 'canceled'
 );
+
+
+
+-- CTE's (Common Table Expression's)
+WITH delivered_orders AS(
+    SELECT
+        *
+    FROM
+        olist_orders_dataset
+    WHERE
+        order_status = 'delivered'
+)
+
+SELECT
+    *
+FROM
+    delivered_orders
+
+
+WITH delivered_orders AS(
+    SELECT
+        *
+    FROM
+        olist_orders_dataset
+    WHERE
+        order_status = 'delivered'
+)
+
+SELECT
+    *
+FROM
+    delivered_orders
+LIMIT   
+    10;
+
+WITH delivered_orders AS (
+
+    SELECT 
+        *
+    FROM
+         olist_orders_dataset
+    WHERE
+        order_status = 'delivered'
+)
+
+SELECT
+     *
+FROM  
+    delivered_orders
+WHERE
+    customer_id = '41ce2a54c0b03bf3443c3d931a367089'
+;
+
+
+
+
+
+
+WITH delivered_orders AS (
+    SELECT
+        *
+    FROM
+        olist_orders_dataset
+    WHERE
+        order_status = 'delivered'
+)
+
+SELECT
+    c.customer_state,
+    COUNT(*) AS delivered_order_count
+FROM
+    delivered_orders AS d
+ JOIN
+    olist_customers_dataset AS c
+        ON d.customer_id = c.customer_id
+GROUP BY
+    c.customer_state
+ORDER BY
+    delivered_order_count DESC;
+
+
+    
+WITH delivered_orders AS(
+
+    SELECT
+        *
+    FROM
+        olist_orders_dataset
+    WHERE
+        order_status = 'delivered'
+)
+SELECT
+    COUNT(*)
+FROM
+    delivered_orders as d
+    LEFT JOIN olist_customers_dataset as c
+    ON d.customer_id = c.customer_id
+WHERE
+    c.customer_id is NULL
+    ;
+
+
+SELECT
+    COUNT(*) as total_rows,
+    COUNT(customer_id) AS non_null_ids,
+    COUNT(DISTINCT customer_id) AS unique_ids
+FROM olist_customers_dataset;
+
+
+
+
+WITH delivered_orders AS (
+    SELECT *
+    FROM olist_orders_dataset
+    WHERE order_status = 'delivered'
+)
+SELECT d.customer_id
+FROM delivered_orders AS d
+LEFT JOIN olist_customers_dataset AS c
+    ON d.customer_id = c.customer_id
+WHERE c.customer_id IS NULL
+LIMIT 10;
+
+SELECT
+    customer_id
+FROM
+    olist_customers_dataset
+WHERE
+    customer_id = '9ef432eb6251297304e76186b10a928d';
+
+
+SELECT
+    COUNT(*) AS total_rows,
+    COUNT(customer_id) AS non_null_ids,
+    COUNT(DISTINCT customer_id) AS unique_ids
+FROM olist_orders_dataset;
+
+
+SELECT customer_id
+FROM olist_customers_dataset
+LIMIT 5;
+
+
+SELECT customer_id
+FROM olist_orders_dataset
+LIMIT 5;
