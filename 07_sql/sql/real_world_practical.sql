@@ -555,114 +555,83 @@ WHERE customer_id IN (
 
 
 
--- CTE's (Common Table Expression's)
-WITH delivered_orders AS(
-    SELECT
-        *
-    FROM
-        olist_orders_dataset
-    WHERE
-        order_status = 'delivered'
-)
-
-SELECT
-    *
-FROM
-    delivered_orders
-
-
-WITH delivered_orders AS(
-    SELECT
-        *
-    FROM
-        olist_orders_dataset
-    WHERE
-        order_status = 'delivered'
-)
-
-SELECT
-    *
-FROM
-    delivered_orders
-LIMIT   
-    10;
-
+-- Common table expressions (CTEs) name a query result so it can be reused
+-- within the statement. This first example returns all delivered orders.
 WITH delivered_orders AS (
-
-    SELECT 
-        *
-    FROM
-         olist_orders_dataset
-    WHERE
-        order_status = 'delivered'
+    SELECT *
+    FROM olist_orders_dataset
+    WHERE order_status = 'delivered'
 )
-
-SELECT
-     *
-FROM  
-    delivered_orders
-WHERE
-    customer_id = '41ce2a54c0b03bf3443c3d931a367089'
-;
+SELECT *
+FROM delivered_orders;
 
 
-
-
-
-
+-- Limit the CTE result to a small sample when exploring the data. A LIMIT
+-- makes it easier to inspect rows without returning the full result set.
 WITH delivered_orders AS (
-    SELECT
-        *
-    FROM
-        olist_orders_dataset
-    WHERE
-        order_status = 'delivered'
+    SELECT *
+    FROM olist_orders_dataset
+    WHERE order_status = 'delivered'
 )
+SELECT *
+FROM delivered_orders
+LIMIT 10;
 
+
+-- Filter the delivered-order set to one customer to inspect their order
+-- records. Replace the ID to investigate a different customer.
+WITH delivered_orders AS (
+    SELECT *
+    FROM olist_orders_dataset
+    WHERE order_status = 'delivered'
+)
+SELECT *
+FROM delivered_orders
+WHERE customer_id = '41ce2a54c0b03bf3443c3d931a367089';
+
+
+-- Join delivered orders to customer attributes, then aggregate by state.
+-- The descending sort highlights states with the most delivered orders.
+WITH delivered_orders AS (
+    SELECT *
+    FROM olist_orders_dataset
+    WHERE order_status = 'delivered'
+)
 SELECT
     c.customer_state,
     COUNT(*) AS delivered_order_count
-FROM
-    delivered_orders AS d
- JOIN
-    olist_customers_dataset AS c
-        ON d.customer_id = c.customer_id
-GROUP BY
-    c.customer_state
-ORDER BY
-    delivered_order_count DESC;
-
-
-    
-WITH delivered_orders AS(
-
-    SELECT
-        *
-    FROM
-        olist_orders_dataset
-    WHERE
-        order_status = 'delivered'
-)
-SELECT
-    COUNT(*)
-FROM
-    delivered_orders as d
-    LEFT JOIN olist_customers_dataset as c
+FROM delivered_orders AS d
+JOIN olist_customers_dataset AS c
     ON d.customer_id = c.customer_id
-WHERE
-    c.customer_id is NULL
-    ;
+GROUP BY c.customer_state
+ORDER BY delivered_order_count DESC;
 
 
+-- Check referential integrity: a NULL customer ID after a LEFT JOIN means
+-- that the delivered order has no matching row in the customer table.
+WITH delivered_orders AS (
+    SELECT *
+    FROM olist_orders_dataset
+    WHERE order_status = 'delivered'
+)
+SELECT COUNT(*) AS unmatched_delivered_order_count
+FROM delivered_orders AS d
+LEFT JOIN olist_customers_dataset AS c
+    ON d.customer_id = c.customer_id
+WHERE c.customer_id IS NULL;
+
+
+-- Profile customer IDs in the customer table. Compare total, non-NULL, and
+-- distinct counts to identify missing IDs or duplicate customer records.
 SELECT
-    COUNT(*) as total_rows,
+    COUNT(*) AS total_rows,
     COUNT(customer_id) AS non_null_ids,
     COUNT(DISTINCT customer_id) AS unique_ids
 FROM olist_customers_dataset;
 
 
-
-
+-- Return a few examples of delivered orders without a matching customer.
+-- Reviewing IDs can help diagnose join-key or data-quality issues.
 WITH delivered_orders AS (
     SELECT *
     FROM olist_orders_dataset
@@ -675,14 +644,15 @@ LEFT JOIN olist_customers_dataset AS c
 WHERE c.customer_id IS NULL
 LIMIT 10;
 
-SELECT
-    customer_id
-FROM
-    olist_customers_dataset
-WHERE
-    customer_id = '9ef432eb6251297304e76186b10a928d';
+
+-- Check whether a specific customer ID exists in the customer dimension.
+SELECT customer_id
+FROM olist_customers_dataset
+WHERE customer_id = '9ef432eb6251297304e76186b10a928d';
 
 
+-- Profile customer IDs in the orders table using the same metrics, making
+-- it possible to compare key completeness and uniqueness across tables.
 SELECT
     COUNT(*) AS total_rows,
     COUNT(customer_id) AS non_null_ids,
@@ -690,11 +660,31 @@ SELECT
 FROM olist_orders_dataset;
 
 
+-- Preview customer IDs from each table to confirm their values and format.
 SELECT customer_id
 FROM olist_customers_dataset
 LIMIT 5;
 
 
+-- Preview order-side customer IDs and compare them with the customer table.
 SELECT customer_id
 FROM olist_orders_dataset
 LIMIT 5;
+
+
+-- Use multiple CTEs to build a readable workflow: first select delivered
+-- orders, then isolate one customer's orders, and finally return the result.
+WITH delivered_orders AS (
+    SELECT *
+    FROM olist_orders_dataset
+    WHERE order_status = 'delivered'
+),
+customer_orders AS (
+    SELECT *
+    FROM delivered_orders
+    WHERE customer_id = '9ef432eb6251297304e76186b10a928d'
+)
+SELECT *
+FROM customer_orders;
+
+

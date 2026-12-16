@@ -1,0 +1,63 @@
+-- -----------------------------------------------------------------------------
+-- Practice questions: two questions for each topic
+-- -----------------------------------------------------------------------------
+
+-- 1. Selecting columns
+-- Q1: From olist_customers_dataset, return customer_id, customer_city, and customer_state.
+-- Q2: From olist_order_items_dataset, return order_id, product_id, and price for one sample row.
+
+-- 2. Filtering records
+-- Q1: Find orders in olist_orders_dataset with order_status = 'shipped'.
+-- Q2: Find payment rows in olist_order_payments_dataset where payment_type = 'boleto' and payment_value > 100.
+
+-- 3. Sorting records
+-- Q1: Return the 10 most recently approved orders from olist_orders_dataset.
+-- Q2: Return the five highest-priced items from olist_order_items_dataset, sorting equal prices by order_id.
+
+-- 4. Counting and grouping records
+-- Q1: Count orders by order_status and sort from the most common status to the least common.
+-- Q2: Count order-item rows by product_id and show only products appearing in more than 100 item rows.
+
+-- 5. SQL clause execution order
+-- Q1: Count orders placed in 2017 by status, keeping only statuses with more than 500 orders.
+-- Q2: Find the three customer states with the most customers, considering only customers in cities beginning with 'S'.
+
+-- 6. Summarizing payment values
+-- Q1: For each order_id in olist_order_payments_dataset, calculate the total payment_value.
+-- Q2: Calculate the average payment_value by payment_type, rounded to two decimal places.
+
+-- 7. Finding payment boundaries
+-- Q1: Find the minimum and maximum payment_value for each payment_type.
+-- Q2: Count payment records with payment_value greater than 1,000.
+
+-- 8. Summarizing credit-card payments
+-- Q1: For credit-card payments, calculate the total payment_value for each payment_installments value.
+-- Q2: Find the average number of installments and the maximum payment_value among credit-card records.
+
+-- 9. Checking missing delivery dates
+-- Q1: Count orders by order_status where order_estimated_delivery_date is NULL.
+-- Q2: Find delivered orders with a recorded carrier delivery date but no customer delivery date.
+
+-- 10. Reviewing selected orders
+-- Q1: In olist_order_reviews_dataset, count reviews by review_score.
+-- Q2: Find review rows where review_comment_title is NULL, returning order_id and review_score.
+
+-- 11. Combining and validating related tables
+-- Q1: Join orders to customers and count orders by customer_state.
+-- Q2: Find order-item rows whose order_id has no matching row in olist_orders_dataset.
+
+-- 12. Categorizing order statuses
+-- Q1: Categorize orders as 'Completed' when delivered, 'Cancelled' when canceled, or 'Other' otherwise; count each category.
+-- Q2: Categorize payment rows as 'Multi-installment' when payment_installments > 1 and 'Single-installment' otherwise; count each category.
+
+-- 13. Working with date and time values
+-- Q1: Count orders by purchase year and month using order_purchase_timestamp.
+-- Q2: Find the five earliest order_purchase_timestamp values, sorting ties by order_id.
+
+-- 14. Subqueries
+-- Q1: Find payment rows whose payment_value is greater than the average payment_value for their payment_type.
+-- Q2: Return customer IDs for customers whose order count is greater than the average order count per customer.
+
+-- 15. Common table expressions (CTEs)
+-- Q1: Use a CTE to select delivered orders, then count them by customer_state using olist_customers_dataset.
+-- Q2: Use CTEs to calculate total payment_value per order, then return the five orders with the largest totals.
