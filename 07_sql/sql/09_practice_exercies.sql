@@ -101,13 +101,81 @@ HAVING
 -- Q1: Count orders placed in 2017 by status, keeping only statuses with more than 500 orders.
 -- Q2: Find the three customer states with the most customers, considering only customers in cities beginning with 'S'.
 
+SELECT
+    order_status,
+    COUNT(*) AS order_count
+FROM
+    olist_orders_dataset
+WHERE
+    YEAR(order_purchase_timestamp) = 2017
+GROUP BY
+    order_status
+HAVING
+    COUNT(*) > 500
+ORDER BY
+    order_count DESC;
+
+
+SELECT
+    customer_state,
+    COUNT(*) AS customer_count
+FROM
+    olist_customers_dataset
+WHERE
+    customer_state LIKE 'S%'
+GROUP BY
+    customer_state
+ORDER BY
+    customer_count DESC,
+    customer_state ASC
+LIMIT
+    3;
+
 -- 6. Summarizing payment values
 -- Q1: For each order_id in olist_order_payments_dataset, calculate the total payment_value.
 -- Q2: Calculate the average payment_value by payment_type, rounded to two decimal places.
 
+SELECT
+    order_id,
+    SUM(payment_value) AS total_payment_value
+FROM
+    olist_order_payments_dataset
+GROUP BY
+    order_id
+ORDER BY
+    total_payment_value DESC;
+
+SELECT
+    payment_type,
+    ROUND(AVG(payment_value), 2) AS avg_payment_value
+FROM
+    olist_order_payments_dataset
+GROUP BY
+    payment_type
+ORDER BY
+    avg_payment_value DESC
+    ;
+
 -- 7. Finding payment boundaries
 -- Q1: Find the minimum and maximum payment_value for each payment_type.
 -- Q2: Count payment records with payment_value greater than 1,000.
+
+
+SELECT
+    payment_type,
+    MIN(payment_value) AS minimum_payment_value,
+    MAX(payment_value) AS maximum_payment_value
+FROM
+    olist_order_payments_dataset
+GROUP BY
+    payment_type;
+
+SELECT
+    COUNT(*) AS payment_greater_1000
+FROM
+    olist_order_payments_dataset
+WHERE
+    payment_value > 1000;
 
 -- 8. Summarizing credit-card payments
 -- Q1: For credit-card payments, calculate the total payment_value for each payment_installments value.
