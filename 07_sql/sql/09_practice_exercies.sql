@@ -6,17 +6,96 @@
 -- Q1: From olist_customers_dataset, return customer_id, customer_city, and customer_state.
 -- Q2: From olist_order_items_dataset, return order_id, product_id, and price for one sample row.
 
+-- Q1: Select customer identifiers and location details.
+-- 1. Selecting columns
+-- Q1: Retrieve customer identifiers and location details for every customer.
+SELECT
+    customer_id,
+    customer_city,
+    customer_state
+FROM
+    olist_customers_dataset;
+
+-- Q2: Select order, product, and price details from a sample item row.
+SELECT
+    order_id,
+    product_id,
+    price
+FROM
+    olist_order_items_dataset;
+
+
+
 -- 2. Filtering records
--- Q1: Find orders in olist_orders_dataset with order_status = 'shipped'.
--- Q2: Find payment rows in olist_order_payments_dataset where payment_type = 'boleto' and payment_value > 100.
+-- Q1: Find every order whose fulfillment status is marked as "shipped".
+SELECT
+    *
+FROM
+    olist_orders_dataset
+WHERE
+    order_status = 'shipped';
+
+-- Q2: Find Boleto payment records with a payment value greater than 100.
+SELECT
+    *
+FROM
+    olist_order_payments_dataset
+WHERE
+    payment_type = 'boleto'
+    AND payment_value > 100;
+
 
 -- 3. Sorting records
 -- Q1: Return the 10 most recently approved orders from olist_orders_dataset.
 -- Q2: Return the five highest-priced items from olist_order_items_dataset, sorting equal prices by order_id.
 
+SELECT
+    * 
+FROM
+    olist_orders_dataset
+WHERE
+    order_approved_at IS NOT NULL
+ORDER BY
+    order_approved_at DESC,
+    order_id
+LIMIT
+    10;
+
+SELECT
+    *
+FROM
+    olist_order_items_dataset
+ORDER BY
+    price DESC,
+    order_id ASC
+LIMIT
+    5;
+
 -- 4. Counting and grouping records
 -- Q1: Count orders by order_status and sort from the most common status to the least common.
 -- Q2: Count order-item rows by product_id and show only products appearing in more than 100 item rows.
+
+
+SELECT
+    order_status,
+    COUNT(*) AS order_count
+FROM
+    olist_orders_dataset
+GROUP BY
+    order_status
+ORDER BY
+    order_count DESC;
+
+SELECT
+    product_id,
+    COUNT(*) AS order_item_count
+FROM
+    olist_order_items_dataset
+GROUP BY
+    product_id
+HAVING
+    COUNT(*) > 100;
+
 
 -- 5. SQL clause execution order
 -- Q1: Count orders placed in 2017 by status, keeping only statuses with more than 500 orders.
