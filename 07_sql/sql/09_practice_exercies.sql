@@ -181,21 +181,133 @@ WHERE
 -- Q1: For credit-card payments, calculate the total payment_value for each payment_installments value.
 -- Q2: Find the average number of installments and the maximum payment_value among credit-card records.
 
+
+SELECT
+    payment_installments,
+    payment_type,
+   ROUND(SUM(payment_value), 2) AS total_payment_value
+FROM
+    olist_order_payments_dataset
+WHERE
+    payment_type = 'credit_card'
+GROUP BY
+    payment_installments
+ORDER BY
+    total_payment_value DESC;
+
+SELECT
+    payment_type,
+    ROUND(AVG(payment_value), 2) AS average_payment_installment,
+    MAX(payment_value) AS maximum_payment_value
+FROM
+    olist_order_payments_dataset
+WHERE
+    payment_type = 'credit_card';
+
+
 -- 9. Checking missing delivery dates
 -- Q1: Count orders by order_status where order_estimated_delivery_date is NULL.
 -- Q2: Find delivered orders with a recorded carrier delivery date but no customer delivery date.
+
+SELECT
+    order_status,
+    COUNT(*) AS order_count
+FROM
+    olist_orders_dataset
+WHERE
+    order_estimated_delivery_date IS NULL
+GROUP BY
+    order_status;
+
+
+SELECT
+    order_id,
+    order_delivered_carrier_date
+FROM
+    olist_orders_dataset
+WHERE
+    order_status = 'delivered'
+    AND order_delivered_carrier_date IS NOT NULL
+    AND order_delivered_customer_date IS NULL;
+
 
 -- 10. Reviewing selected orders
 -- Q1: In olist_order_reviews_dataset, count reviews by review_score.
 -- Q2: Find review rows where review_comment_title is NULL, returning order_id and review_score.
 
+SELECT
+    review_score,
+    COUNT(*) AS review_count
+FROM
+    olist_order_reviews_dataset
+GROUP BY
+    review_score
+ORDER BY
+    review_count DESC;
+
+
+SELECT
+    order_id,
+    review_score
+FROM
+    olist_order_reviews_dataset
+WHERE
+    review_comment_title IS NULL;
+
+
 -- 11. Combining and validating related tables
 -- Q1: Join orders to customers and count orders by customer_state.
 -- Q2: Find order-item rows whose order_id has no matching row in olist_orders_dataset.
 
+
+SELECT
+    c.customer_state,
+    COUNT(DISTINCT o.order_id) AS order_count
+FROM
+    olist_orders_dataset AS o
+JOIN
+    olist_customers_dataset AS c
+    ON o.customer_id = c.customer_id
+GROUP BY
+    c.customer_state
+ORDER BY
+    order_count DESC;
+
+SELECT
+    i.*
+FROM
+    olist_order_items_dataset AS i
+LEFT JOIN
+    olist_orders_dataset AS o
+    ON i.order_id = o.order_id
+WHERE
+    o.order_id IS NULL;
+
+
+
 -- 12. Categorizing order statuses
 -- Q1: Categorize orders as 'Completed' when delivered, 'Cancelled' when canceled, or 'Other' otherwise; count each category.
 -- Q2: Categorize payment rows as 'Multi-installment' when payment_installments > 1 and 'Single-installment' otherwise; count each category.
+
+
+SELECT
+    CASE
+        WHEN order_status = 'delivered' THEN 'Completed'
+        WHEN order_status = 'canceled' THEN 'Cancelled'
+        ELSE 'Other'
+    END AS order_category,
+    COUNT(*) AS order_count
+FROM
+    olist_orders_dataset
+GROUP BY
+    CASE
+        WHEN order_status = 'delivered' THEN 'Completed'
+        WHEN order_status = 'canceled' THEN 'Cancelled'
+        ELSE 'Other'
+    END
+ORDER BY
+    order_category;
+
 
 -- 13. Working with date and time values
 -- Q1: Count orders by purchase year and month using order_purchase_timestamp.
