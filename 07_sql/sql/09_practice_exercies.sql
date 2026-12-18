@@ -313,9 +313,51 @@ ORDER BY
 -- Q1: Count orders by purchase year and month using order_purchase_timestamp.
 -- Q2: Find the five earliest order_purchase_timestamp values, sorting ties by order_id.
 
+
+-- Q1
+SELECT
+    EXTRACT(YEAR FROM order_purchase_timestamp) AS purchase_year,
+    EXTRACT(MONTH FROM order_purchase_timestamp) AS purchase_month,
+    COUNT(*) AS order_count
+FROM
+    olist_orders_dataset
+GROUP BY
+    EXTRACT(YEAR FROM order_purchase_timestamp),
+    EXTRACT(MONTH FROM order_purchase_timestamp)
+ORDER BY
+    purchase_year,
+    purchase_month
+
+SELECT
+    order_purchase_timestamp
+FROM
+    olist_orders_dataset
+ORDER BY
+    order_purchase_timestamp ASC,
+    order_id ASC
+LIMIT
+    5;
+
+
 -- 14. Subqueries
 -- Q1: Find payment rows whose payment_value is greater than the average payment_value for their payment_type.
 -- Q2: Return customer IDs for customers whose order count is greater than the average order count per customer.
+
+SELECT
+    payment_value,
+    payment_type
+FROM
+    olist_order_payments_dataset AS p
+WHERE
+    payment_value > (
+        SELECT
+            AVG(payment_value)
+        FROM
+            olist_order_payments_dataset AS avg_p
+        WHERE
+            avg_p.payment_type = p.payment_type
+    );
+
 
 -- 15. Common table expressions (CTEs)
 -- Q1: Use a CTE to select delivered orders, then count them by customer_state using olist_customers_dataset.
