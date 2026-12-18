@@ -358,7 +358,70 @@ WHERE
             avg_p.payment_type = p.payment_type
     );
 
+WITH customer_order_counts AS (
+    SELECT
+        customer_id,
+        COUNT(*) AS order_count
+    FROM
+        olist_orders_dataset
+    GROUP BY
+        customer_id
+)
+SELECT
+    customer_id,
+    order_count
+FROM
+    customer_order_counts
+WHERE
+    order_count > (
+        SELECT
+            AVG(order_count)
+        FROM
+            customer_order_counts
+    );
+
+
 
 -- 15. Common table expressions (CTEs)
 -- Q1: Use a CTE to select delivered orders, then count them by customer_state using olist_customers_dataset.
 -- Q2: Use CTEs to calculate total payment_value per order, then return the five orders with the largest totals.
+
+WITH delivered_orders AS (
+    SELECT
+        customer_id
+    FROM
+        olist_orders_dataset
+    WHERE
+        order_status = 'delivered'
+)
+SELECT
+    c.customer_state,
+    COUNT(*) AS order_count
+FROM
+    delivered_orders AS d
+JOIN olist_customers_dataset AS c
+    ON d.customer_id = c.customer_id
+GROUP BY
+    c.customer_state
+ORDER BY
+    order_count DESC;
+
+
+
+WITH total_payments AS (
+    SELECT
+        order_id,
+        SUM(payment_value) AS total_payment_value
+    FROM
+        olist_order_payments_dataset
+    GROUP BY
+        order_id
+)
+SELECT
+    order_id,
+    total_payment_value
+FROM
+    total_payments
+ORDER BY
+    total_payment_value DESC
+LIMIT 5;
