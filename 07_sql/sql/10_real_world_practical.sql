@@ -1,16 +1,33 @@
 /*
-Title: Practical SQL Queries with the Olist Dataset
-Database: shopdb
+TITLE       Practical SQL for Real-World Data Science
+DATABASE    shopdb
+DATA SOURCE Olist Brazilian e-commerce dataset
 
-Purpose:
-This script demonstrates SQL fundamentals, including filtering, sorting,
-aggregation, grouping, HAVING clauses, payment summaries, and missing-value checks.
+PURPOSE
+Build one repeatable SQL workflow: inspect raw data, validate quality, join sources,
+segment records, analyze trends, and calculate descriptive features for reporting or
+machine-learning pipelines.
 
-Learning notes:
-Comments above each query explain what the query does and which SQL concept it demonstrates.
+WORKFLOW
+01 Data access and filtering       02 Sorting and aggregation
+03 Missing-value diagnostics       04 Relational joins
+05 Segmentation                    06 Date-time features
+07 Subqueries and CTEs             08 Window-based analytics
+
+DATA SCIENCE ANALOGIES
+- Filtering is cohort selection: isolate customers or transactions that meet a rule.
+- Aggregation is summarization: convert transaction rows into KPIs.
+- CTEs are analytical pipeline steps: keep intermediate data readable and reusable.
+- Window functions are feature engineering: calculate rankings and trends without losing row grain.
+- Date extraction creates time features: separate purchase date and purchase time for analysis.
+- Joins combine facts with dimensions: enrich orders with customer, item, payment, or review data.
+
+CONVENTION
+Each topic starts with a short description, followed immediately by executable SQL.
+The comments explain the business question and data science use, not SQL syntax only.
 */
 
--- Switch to the shopdb database so the following table names do not need a database prefix.
+-- Select the working database once, so table names remain readable throughout the script.
 USE shopdb;
 
 
@@ -734,42 +751,159 @@ LIMIT
 --   - Keeps the original rows instead of collapsing them.
 
 
+-- ============================================================
+-- WINDOW FUNCTIONS: BASIC DEFINITION AND DATA SCIENCE USE CASE
+-- ============================================================
+-- A window function performs a calculation across a set of related rows
+-- while preserving every row in the result. Unlike GROUP BY, it does not
+-- reduce the output to one row per group.
+--
+-- The OVER clause defines the window:
+--   - OVER() evaluates the full result set.
+--   - PARTITION BY divides rows into groups for independent calculations.
+--   - ORDER BY determines the sequence used for ranking or running totals.
+--
+-- In data science, window functions are useful for calculating running
+-- metrics, comparing records over time, identifying rankings, and creating
+-- features for analytical or machine-learning workflows without losing
+-- the original row-level detail.
+
+
+-- 1. Grand total
+-- Purpose: Calculate the total payment value across the entire dataset.
+-- The OVER() clause creates one window containing every row.
 SELECT
     payment_type,
     payment_value,
-    SUM(payment_value) OVER() AS total_payment_value
+    SUM(payment_value) OVER () AS total_payment_value
 FROM
     olist_order_payments_dataset;
 
 
+-- 2. Total by payment type
+-- Purpose: Calculate a separate payment total for each payment type.
+-- PARTITION BY creates an independent window for every payment type.
 SELECT
     payment_type,
     payment_value,
-    SUM(payment_value) OVER(PARTITION BY payment_type) AS total_payment_value
+    SUM(payment_value) OVER (
+        PARTITION BY payment_type
+    ) AS total_payment_value_by_type
+FROM
+    olist_order_payments_dataset;
+
+
+-- 3. Running total by payment type
+-- Purpose: Build a cumulative payment total for each payment type.
+-- PARTITION BY separates the groups, while ORDER BY controls accumulation.
+SELECT
+    payment_type,
+    payment_value,
+    SUM(payment_value) OVER (
+        PARTITION BY payment_type
+        ORDER BY payment_value
+    ) AS running_total
+FROM
+    olist_order_payments_dataset;
+
+
+-- 4. Row position within each payment type
+-- Purpose: Assign a unique sequence number after sorting payments by value.
+-- ROW_NUMBER is useful for deduplicating records or selecting top rows per group.
+SELECT
+    payment_type,
+    payment_value,
+    ROW_NUMBER() OVER (
+        PARTITION BY payment_type
+        ORDER BY payment_value
+    ) AS row_number
+FROM
+    olist_order_payments_dataset;
+
+
+-- 5. Dense ranking by payment type
+-- Purpose: Rank payment values within each payment type.
+-- DENSE_RANK returns the next consecutive rank when values are tied.
+SELECT
+    payment_value,
+    payment_type,
+    DENSE_RANK() OVER (
+        PARTITION BY payment_type
+        ORDER BY payment_value
+    ) AS payment_rank
+FROM
+    olist_order_payments_dataset;
+
+
+-- 6. Previous payment value
+-- Purpose: Compare each payment with the preceding payment in the same group.
+-- LAG returns the value from the previous row based on the window's order.
+SELECT
+    payment_type,
+    payment_value,
+    LAG(payment_value) OVER (
+        PARTITION BY payment_type
+        ORDER BY payment_value ASC
+    ) AS previous_payment
+FROM
+    olist_order_payments_dataset;
+
+
+-- 7. Payment-to-payment difference
+-- Purpose: Calculate the change from the previous payment value.
+-- Filtering NULL values first produces a clean analytical intermediate table.
+WITH ordered_payments AS (
+    SELECT
+        payment_type,
+        payment_value,
+        LAG(payment_value) OVER (
+            PARTITION BY payment_type
+            ORDER BY payment_value ASC
+        ) AS previous_payment
+    FROM
+        olist_order_payments_dataset
+    WHERE
+        payment_type IS NOT NULL
+        AND payment_value IS NOT NULL
+)
+SELECT
+    payment_type,
+    payment_value,
+    previous_payment,
+    payment_value - previous_payment AS payment_difference
+FROM
+    ordered_payments
+ORDER BY
+    payment_type,
+    payment_value;
+
+
+-- 8. Next payment value
+-- Purpose: Compare each payment with the following payment in the same group.
+-- LEAD retrieves a later row, which is useful for change and trend analysis.
+SELECT
+    payment_type,
+    payment_value,
+    LEAD(payment_value) OVER (
+        PARTITION BY payment_type
+        ORDER BY payment_value
+    ) AS next_payment
+FROM
+    olist_order_payments_dataset;
+
+
+-- 9. Next payment value with clean input
+-- Purpose: Calculate the next payment after removing NULL payment dimensions.
+-- Pre-filtering prevents incomplete records from affecting window calculations.
+SELECT
+    payment_type,
+    payment_value,
+    LEAD(payment_value) OVER (
+        PARTITION BY payment_type
+        ORDER BY payment_value ASC
+    ) AS next_payment
 FROM
     olist_order_payments_dataset
-
-    
-
-SELECT
-    payment_type,
-    payment_value,
-    SUM(payment_value) OVER(PARTITION BY payment_type ORDER BY payment_value) as running_total
-FROM
-    olist_order_payments_dataset;
-
-SELECT
-    payment_type,
-    payment_value,
-    ROW_NUMBER() OVER(PARTITION BY payment_type ORDER BY payment_value) AS "row_number"
-FROM
-    olist_order_payments_dataset;
-
-
-
-SELECT
-    payment_value,
-    payment_type,
-    DENSE_RANK() OVER(PARTITION BY payment_type ORDER BY payment_value ) AS payment_rank
-FROM
-    olist_order_payments_dataset;
+WHERE
+    payment_type IS NOT NULL
+    AND payment_value IS NOT NULL;
