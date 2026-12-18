@@ -757,3 +757,19 @@ SELECT
     SUM(payment_value) OVER(PARTITION BY payment_type ORDER BY payment_value) as running_total
 FROM
     olist_order_payments_dataset;
+
+SELECT
+    payment_type,
+    payment_value,
+    ROW_NUMBER() OVER(PARTITION BY payment_type ORDER BY payment_value) AS "row_number"
+FROM
+    olist_order_payments_dataset;
+
+
+
+SELECT
+    payment_value,
+    payment_type,
+    DENSE_RANK() OVER(PARTITION BY payment_type ORDER BY payment_value ) AS payment_rank
+FROM
+    olist_order_payments_dataset;
