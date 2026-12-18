@@ -722,3 +722,38 @@ LIMIT
     5;
 
 
+-- 1. THE INTUITION
+-- Suppose we want to count delivered orders per customer.
+
+-- With GROUP BY:
+--   - Combines rows belonging to the same customer.
+--   - Produces one row per customer.
+
+-- With a window function:
+--   - Calculates a value across related rows.
+--   - Keeps the original rows instead of collapsing them.
+
+
+SELECT
+    payment_type,
+    payment_value,
+    SUM(payment_value) OVER() AS total_payment_value
+FROM
+    olist_order_payments_dataset;
+
+
+SELECT
+    payment_type,
+    payment_value,
+    SUM(payment_value) OVER(PARTITION BY payment_type) AS total_payment_value
+FROM
+    olist_order_payments_dataset
+
+    
+
+SELECT
+    payment_type,
+    payment_value,
+    SUM(payment_value) OVER(PARTITION BY payment_type ORDER BY payment_value) as running_total
+FROM
+    olist_order_payments_dataset;
