@@ -907,3 +907,5 @@ FROM
 WHERE
     payment_type IS NOT NULL
     AND payment_value IS NOT NULL;
+
+

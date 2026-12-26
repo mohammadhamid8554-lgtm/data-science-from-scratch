@@ -425,3 +425,218 @@ FROM
 ORDER BY
     total_payment_value DESC
 LIMIT 5;
+
+
+
+-- -----------------------------------------------------------------------------
+-- PRACTICE QUESTIONS
+-- -----------------------------------------------------------------------------
+
+-- 1. Selecting columns
+-- Easy: Select order_id and order_status from olist_orders_dataset.
+
+SELECT
+    order_id,
+    order_status
+FROM
+    olist_orders_dataset;
+
+-- Medium: Select every column from olist_orders_dataset, but return only five rows.
+
+SELECT
+    *
+FROM
+    olist_orders_dataset
+LIMIT
+    5;
+
+-- Challenging: From olist_orders_dataset, return the order_id, purchase timestamp,
+-- and delivery timestamp for exactly 20 rows in a readable column order.
+
+SELECT
+    order_id,
+    order_purchase_timestamp,
+    order_delivered_carrier_date
+FROM
+    olist_orders_dataset
+LIMIT
+    20;
+
+-- 2. Filtering records
+-- Easy: Find all orders whose order_status is 'shipped'.
+
+SELECT
+    count(*) AS shipped_orders_count
+FROM
+    olist_orders_dataset
+WHERE
+    order_status = 'shipped';
+
+-- Medium: Find delivered orders placed by the customer_id '9ef432eb6251297304e76186b10a928d'.
+
+SELECT
+    *
+FROM
+    olist_orders_dataset
+WHERE
+    order_status = 'delivered' AND 
+    customer_id = '9ef432eb6251297304e76186b10a928d';
+
+-- Challenging: Return canceled or unavailable orders that were not approved and are missing
+-- an approval timestamp, and limit the result to 50 rows.
+
+SELECT
+    *
+FROM
+    olist_orders_dataset
+WHERE
+    order_status IN ('canceled', 'unavailable')
+    AND order_approved_at IS NULL
+LIMIT
+    50; 
+
+-- 3. Sorting records
+-- Easy: Sort all orders by purchase timestamp from earliest to latest.
+
+SELECT
+    *
+FROM
+    olist_orders_dataset
+ORDER BY
+    order_purchase_timestamp ASC;
+
+-- Medium: Return the 10 newest delivered orders.
+
+SELECT
+    *
+FROM
+    olist_orders_dataset
+ORDER BY
+    order_purchase_timestamp DESC
+LIMIT
+    10;
+
+-- Challenging: Return the 20 newest orders, breaking timestamp ties by order_id ascending,
+-- while showing the purchase timestamp and order status.
+
+SELECT 
+    order_purchase_timestamp,
+    order_status
+FROM
+    olist_orders_dataset
+ORDER BY
+    order_purchase_timestamp DESC,
+    order_id ASC
+LIMIT
+    20;
+
+-- 4. Counting and grouping records
+-- Easy: Count the total number of rows in olist_orders_dataset.
+
+SELECT
+    COUNT(*) AS total_orders
+FROM
+    olist_orders_dataset;
+
+-- Medium: Count orders by order_status and sort the status counts from highest to lowest.
+
+SELECT
+    order_status,
+    COUNT(*) AS order_count
+FROM
+    olist_orders_dataset
+GROUP BY
+    order_status
+ORDER BY
+    order_count DESC;
+
+-- Challenging: For each order status, calculate the order count and percentage of all orders,
+-- rounded to two decimal places, sorted by the percentage descending.
+
+
+SELECT
+    order_status,
+    COUNT(*) AS order_count,
+    -- Calculate each status's share of all orders using the windowed total.
+    ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS percentage
+
+FROM
+    olist_orders_dataset
+GROUP BY
+    order_status
+ORDER BY
+    percentage DESC;
+
+
+
+-- 5. SQL clause execution order
+-- Easy: Describe the conceptual order in which FROM and WHERE are executed.
+-- Medium: Explain why an aggregate alias such as order_count cannot normally be used in WHERE.
+-- Challenging: Write a query that first filters delivered orders, groups them by customer_id,
+-- keeps only groups with at least 3 orders, and sorts the final results by count descending.
+
+-- 6. Summarizing payment values
+-- Easy: Calculate the average payment_value in olist_order_payments_dataset.
+-- Medium: Calculate the total, average, minimum, and maximum payment values in one result.
+-- Challenging: Compare payment totals and averages across payment types, excluding NULL
+-- payment types and payment values, and sort by total descending.
+
+-- 7. Finding payment boundaries
+-- Easy: Find the minimum and maximum payment_value.
+-- Medium: Count payment rows whose value is zero and explain how COUNT(*) differs from COUNT(column).
+-- Challenging: Identify the maximum payment value, then return all distinct payment types
+-- associated with that value and count the matching rows for each type.
+
+-- 8. Summarizing credit-card payments
+-- Easy: Count all rows with payment_type equal to 'credit_card'.
+-- Medium: Calculate the credit-card payment count, total, and average.
+-- Challenging: Return credit-card records only for payments that are above the overall credit-card
+-- average, and include a flag that labels them as above or at/below average.
+
+-- 9. Checking missing delivery dates
+-- Easy: Count rows where order_delivered_customer_date IS NULL.
+-- Medium: Count missing delivery dates by order_status, grouping NULL and empty-string values together.
+-- Challenging: For delivered orders with missing customer delivery dates, summarize how many records
+-- have a carrier date and how many do not, using conditional aggregation.
+
+-- 10. Reviewing selected and missing data
+-- Easy: Return review data for the three known order IDs listed in the selected-order example.
+-- Medium: Count NULL, empty-string, and total missing delivery-date representations in one result.
+-- Challenging: Join delivered orders to reviews and calculate the average review score per order status,
+-- including only orders with missing customer delivery dates.
+
+-- 11. Combining and validating related tables
+-- Easy: Left join olist_orders_dataset to olist_order_items_dataset on order_id.
+-- Medium: Count distinct delivered orders that have no matching row in olist_order_items_dataset.
+-- Challenging: Join orders, items, and products to calculate the five product categories with the
+-- highest delivered revenue, using item_price and item quantity if available.
+
+-- 12. Categorizing order statuses
+-- Easy: Use CASE to label delivered orders as 'Completed' and all others as 'In Progress'.
+-- Medium: Create categories for Delivered, Canceled, and In Progress, then count each category.
+-- Challenging: Extend the status categories to include a separate 'Cancelled' bucket and produce
+-- counts plus percentages of all orders, rounded to two decimal places.
+
+-- 13. Working with date and time values
+-- Easy: Extract purchase_date and purchase_time from order_purchase_timestamp.
+-- Medium: Return the five earliest purchase timestamps, ordered by date ascending and time descending.
+-- Challenging: Build purchase-date features by month and weekday, then count orders and
+-- calculate the average number of orders per calendar month for each weekday.
+
+-- Subqueries
+-- Easy: Return payment records greater than the overall average payment value.
+-- Medium: Use IN and a subquery to return customers who have at least one canceled order.
+-- Challenging: Return customers whose total payment value is above the overall average customer
+-- total, using subqueries or a CTE to prepare the customer totals.
+
+-- Common table expressions (CTEs)
+-- Easy: Create a CTE containing delivered orders and return ten rows from it.
+-- Medium: Use one CTE to filter delivered orders and another CTE to count delivered orders per customer.
+-- Challenging: Build a multi-step CTE workflow that calculates each customer's delivered-order count,
+-- ranks customers by that count, and returns the top five with no tied rows arbitrarily ordered.
+
+-- Window functions
+-- Easy: Display payment_type and payment_value with the grand total repeated on every row.
+-- Medium: Use PARTITION BY to calculate a total and DENSE_RANK for each payment type.
+-- Challenging: Combine LAG or LEAD with conditional filtering to calculate payment changes,
+-- then return only the top five positive changes within each payment type.
